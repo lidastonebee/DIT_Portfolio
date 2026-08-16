@@ -1,0 +1,819 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+%\usepackage[LGR]{fontenc}
+%\usepackage[T1]{fontenc}
+\usepackage[greek,english]{babel}
+\usepackage{alphabeta}
+\usepackage{amsmath}
+\usepackage{cancel}
+\usepackage{amsfonts} 
+\usepackage{enumitem}
+\title{Εφαρμοσμένα Μαθηματικά}
+\author{Αμαρυλλίς Παπουτσά}
+\date{Μάϊος 2025}
+\begin{document}
+\maketitle
+\begin{center}
+    {\Large\bfseries ΕΡΓΑΣΙΑ 4η}
+\end{center}
+\subsection*{Άσκηση 1.}
+\begin{enumerate}[label=(\alph*)]
+    \item (Μονάδες 10)
+    \subsubsection*{Εκφώνηση}
+    Να δειχθεί ότι η συνάρτηση $f (z) = e^{e^{z}}$
+είναι ολόμορφη στο $\mathbb{C}$.\\
+\emph{Υπόδειξη:} Να χρησιμοποιηθεί ο κανόνας της αλυσίδας για τη σύνθεση και οι συνθήκες Cauchy-
+Riemann .
+\subsubsection*{Λύση}
+Γνωρίζουμε από πόρισμα ότι η συνάρτηση $f$ είναι
+ολόμορφη στο $\mathbb{C}$ αν και μόνο αν οι συναρτήσεις $u = Re f$ , $v = Imf$ είναι
+διαφορίσιμες στο $\mathbb{C}$ και ικανοποιούν τις συνθήκες Cauchy-Riemann $(u_x = v_y , u_y = −v_x)$ στο $\mathbb{C}$.
+
+Θέτουμε \( z = x + i y \). Τότε έχουμε:
+\[
+e^z = e^{x + i y} = e^x (\cos y + i \sin y)
+\]
+Άρα:
+\[
+f(z) = e^{e^z} = e^{e^x (\cos y + i \sin y)} = e^{e^x \cos y + i e^x \sin y}
+\]
+και επομένως:
+\[
+f(z) = e^{e^x \cos y} \cdot e^{i e^x \sin y} = e^{e^x \cos y} \left( \cos(e^x \sin y) + i \sin(e^x \sin y) \right)
+\]
+
+Ορίζουμε:
+\[
+\begin{aligned}
+u(x, y) &= e^{e^x \cos y} \cdot \cos(e^x \sin y) \\
+v(x, y) &= e^{e^x \cos y} \cdot \sin(e^x \sin y)
+\end{aligned}
+\]
+
+Οι συναρτήσεις \( u \) και \( v \) είναι διαφορίσιμες στο \( \mathbb{R}^2 \), άρα μπορούμε να εξετάσουμε τις συνθήκες Cauchy-Riemann.
+
+Θέτουμε ως:
+\[
+A = e^x \cos y\quad \text{και} \quad B = e^x \sin y
+
+\]
+Άρα:
+$$ u = e^A \cos B \quad \text{και} \quad v = e^A \sin B$$
+
+Υπολογισμός μερικών παραγώγων:
+\[
+\begin{aligned}
+A_x &= e^x \cos y, & B_x &= e^x \sin y \\
+A_y &= -e^x \sin y, & B_y &= e^x \cos y
+\end{aligned}
+\]
+
+Οπότε η παράγωγος του $u$ ως προς $x$, ισούται με:
+\[
+u_x = \frac{\partial}{\partial x}(e^A \cos B) = e^A (A_x \cos B - B_x \sin B)\] \[
+= e^{e^x \cos y} \left( e^x \cos y \cdot \cos(e^x \sin y) - e^x \sin y \cdot \sin(e^x \sin y) \right)
+\]
+
+Και η παράγωγος του $v$ ως προς $y$, ισούται με:
+\[
+v_y = \frac{\partial}{\partial y}(e^A \sin B) = e^A (A_y \sin B + B_y \cos B) \] \[
+= e^{e^x \cos y} \left( -e^x \sin y \cdot \sin(e^x \sin y) + e^x \cos y \cdot \cos(e^x \sin y) \right)
+\]
+
+Έτσι:
+\[
+\boxed{u_x = v_y}
+\]
+
+Τώρα, θα υπολογίσουμε και την παράγωγο του $u$ ως προς $y$, η οποία ισούται με:
+\[
+u_y = \frac{\partial}{\partial y}(e^A \cos B) = e^A (A_y \cos B - B_y \sin B) \] \[
+= e^{e^x \cos y} \left( -e^x \sin y \cdot \cos(e^x \sin y) - e^x \cos y \cdot \sin(e^x \sin y) \right)
+\]
+
+Καθώς επίσης και την παράγωγο του $-u$ ως προς $x$, που ισούται με:
+\[
+-v_x = -\frac{\partial}{\partial x}(e^A \sin B) = -e^A (A_x \sin B + B_x \cos B) \] \[
+= -e^{e^x \cos y} \left( e^x \cos y \cdot \sin(e^x \sin y) + e^x \sin y \cdot \cos(e^x \sin y) \right)
+\]
+
+Έτσι:
+\[
+\boxed{u_y = -v_x}
+\]
+
+Συνεπώς, εφόσον οι συναρτήσεις \( u(x,y) \) και \( v(x,y) \) είναι διαφορίσιμες και ικανοποιούν τις συνθήκες Cauchy-Riemann σε κάθε σημείο του \( \mathbb{C} \), η συνάρτηση:
+\[
+f(z) = e^{e^z}
+\]
+είναι ολόμορφη στο \( \mathbb{C} \).
+\item (Μονάδες 10)
+    \subsubsection*{Εκφώνηση}
+Να βρεθεί για ποιά τιμή του $α$, η συνάρτηση $u(x, y) = 2x - x^3 + αxy^2$ είναι αρμονική. Για την
+τιμή αυτή του $α$, να βρεθεί η συζυγής αρμονική $v(x, y)$ για $x, y\ne 0$.
+\subsubsection*{Λύση}
+Γνωρίζουμε ότι μια απεικόνιση $u : D \rightarrow R$ καλείται αρμονική (harmonic)
+στο $D$ αν είναι συνάρτηση $C^2$ (δηλαδή οι μερικές παράγωγοι 2ης τάξης
+υπάρχουν και είναι συνεχείς) και ικανοποιεί τη μερική διαφορική συνάρτηση του
+Laplace στο $D$:
+$$u_{xx} (x, y) + u_{yy} (x, y) = 0, \forall (x, y) \in D$$
+Άρα, αρχικά θα υπολογίσουμε τις δεύτερες μερικές παραγώγους του $u$ ως προς $x$ και ως προς $y$ αντίστοιχα.\\
+\\
+Πρώτη παράγωγος:
+
+$$u_{x} (x, y)=(2x)'-(x^3)'+ay^2(x)'=2-3x^2+ay^2$$
+$$u_{y} (x, y)=0-0+ax(y^2)'=2axy$$
+\\
+\\
+Δεύτερη παράγωγος:
+$$u_{xx} (x, y)=0-3(x^2)'+0=-6x$$
+$$u_{yy} (x, y)=2ax(y)'=2ax$$
+\\
+\\ 
+Τώρα πρέπει να ισχύει η συνθήκη:
+$$u_{xx} (x, y) + u_{yy} (x, y) = 0$$
+Έτσι:
+$$-6x+2ax=0 \Rightarrow -2x(3-a)=0 \Rightarrow x= 0 \quad\text{ή} \quad a=3$$
+Τελικά η συνάρτηση $u(x, y) = 2x - x^3 + αxy^2$ είναι αρμονική για $\boxed{a=3}$
+Για $a=3$ έχουμε $u(x, y) = 2x - x^3 + 3xy^2$\\
+Για να ϐρούμε τη συζυγή αρμονική $v(x, y)$ της $u$ πρέπει να ισχύουν οι συνθήκεςCauchy-Riemann
+$$v_y =u_x = 2-3x^2+3y^2$$
+$$v_x = −u_y =-6xy \quad (1)$$
+Ολοκληρώνουμε την πρώτη σχέση:
+$$\int v_y dy=v(x,y)= 2y-3x^2y+y^3+h(x)$$
+Και παραγωγίζουμε αυτή που μόλις βρήκαμε ως προς $x$:
+$$\frac{\partial v}{\partial x}=[2y-3x^2y+y^3+h(x)]'=-6xy+h'(x)\overset{(1)}{=}-6xy \Leftrightarrow h'(x)=0 \Leftrightarrow h(x)=k \in \mathbb{R}$$
+Οπότε προκύπτει ότι:
+$$\boxed{2y-3x^2y+y^3+k}$$
+\subsection*{Άσκηση 2.}
+\begin{enumerate}[label=(\alph*)]
+    \item (Μονάδες 20)
+    \subsubsection*{Εκφώνηση}
+    Να υπολογιστεί το μιγαδικό ολοκλήρωμα $I = \int_c (z^2 + 3z)dz$
+    \begin{enumerate}[label=(\roman*)]
+        \item κατά μήκος της καμπύλης $c$ που είναι το ευθύγραμμο τμήμα που συνδέει τα σημεία $1 + i$ και $2 + 4i$.
+        \item κατά μήκος της παραβολής $y = x^2$ από το σημείο $1 + i$ μέχρι το σημείο $2 + 4i$.
+    \end{enumerate}
+    \subsubsection*{Λύση}
+    \begin{enumerate}[label=(\roman*)]
+    \item Προκειμένου να βρούμε τις παραμετρικές εξισώσεις των συντεταγμένων $x, y$ της ευθείας $ΑΒ$, όπου $Α(1,1)$ και $Β(2,4)$ ακολουθούμε την εξής διαδικασία:\\
+΄Εστω $x = c_1t + c_2$, $y = d_1t + d_2 \quad(*)$ και έστω ότι εκλέγουμε $1 \leq t \leq 4$. Αν
+απαιτήσουμε στο $t = 1$ να αντιστοιχεί το σημείο $A : x = 1, y = 1$ και στο $t = 4$
+το σημείο $B : x = 2, y = 4$ τότε από τις $(*)$ θα έχουμε:\\
+$t=1, x=1, y=1$, άρα
+$$
+\begin{cases}
+x = c_1t + c_2 \\
+y = d_1t + d_2
+\end{cases}
+\Rightarrow
+\begin{cases}
+1 = c_1\cdot1 + c_2 \\
+1 = d_1\cdot1 + d_2
+\end{cases}
+\Rightarrow
+\begin{cases}
+1 = c_1 + c_2 \\
+1 = d_1 + d_2
+\end{cases}
+$$
+$t=4, x=2, y=4$, άρα
+$$
+\begin{cases}
+x = c_1t + c_2 \\
+y = d_1t + d_2
+\end{cases}
+\Rightarrow
+\begin{cases}
+2 = c_1\cdot4 + c_2 \\
+4 = d_1\cdot4 + d_2
+\end{cases}
+\Rightarrow
+\begin{cases}
+2 = 4c_1 + c_2 \\
+4 = 4d_1 + d_2
+\end{cases}
+$$
+Πολλαπλασιάζοντας τις πρώτες σχέσεις με $-1$ και προσθέτοντας κατά μέλη καταλήγουμε στα εξής αποτελέσματα:
+$$c_1=\frac{1}{3}$$
+$$c_2=\frac{2}{3}$$
+$$d_1=1$$
+$$d_2=0$$
+΄Αρα 
+$$z(t) = x(t) + iy(t)\Rightarrow z(t) = (\frac{1}{3}t + \frac{2}{3}) + i(1t + 0) $$$$\Rightarrow z(t) = \frac{1}{3}t + \frac{2}{3} + it, \quad\text{με}\quad 1 \leq t \leq 4.$$
+Επομένως, το ολοκλήρωμα της καμπύλης $c$ γράφεται :
+$$I = \int_c (z^2 + 3z)dz=\int_1^4 [z^2(t) + 3z(t)]z'(t)dt$$$$=\int_1^4\left[\left( \frac{1}{3}t + \frac{2}{3} + it \right)^2 + 3\left( \frac{1}{3}t + \frac{2}{3} + it \right)\right] \cdot \left( \frac{1}{3} + i \right)\,dt \quad (1)
+$$
+όπου:
+$$
+\begin{align*}
+\left( \frac{1}{3}t + \frac{2}{3} + it \right)^2 
+&= \left( \frac{1}{3}t + \frac{2}{3} \right)^2 + 2i t \left( \frac{1}{3}t + \frac{2}{3} \right) + (it)^2 \\
+&= \left( \frac{1}{9}t^2 + \frac{4}{9}t + \frac{4}{9} \right) + 2i t \left( \frac{1}{3}t + \frac{2}{3} \right) - t^2 \\
+&= \left( \frac{1}{9}t^2 + \frac{4}{9}t + \frac{4}{9} - t^2 \right) + i \left( \frac{2}{3}t^2 + \frac{4}{3}t \right) \quad (2)
+\end{align*}
+$$
+και
+$$
+3\left( \frac{1}{3}t + \frac{2}{3} + it \right)=t+2+3it \quad (3)
+$$
+Συνεπώς:
+$$ (1) \overset{(2),(3)}{\Rightarrow}
+\int_1^4
+\left[
+\left( \frac{1}{9}t^2 + \frac{4}{9}t + \frac{4}{9} - t^2 \right) + i \left( \frac{2}{3}t^2 + \frac{4}{3}t \right)+t+2+3it \right]\cdot \left( \frac{1}{3} + i \right)\,dt
+$$
+$$
+=\int_1^4
+\left[-\frac{8}{9}t^2 + \frac{13}{9}t + \frac{22}{9} + i\left( \frac{2}{3}t^2 + \frac{13}{3}t \right)\right]\cdot \left( \frac{1}{3} + i \right)\,dt
+$$
+Βγάζουμε τον σταθερό παράγοντα, που δεν εξαρτάται από το $t$ έξω από το ολοκλήρωμα:
+\[
+I = \left( \frac{1}{3} + i \right) \cdot \int_1^4 \left[ -\frac{8}{9}t^2 + \frac{13}{9}t + \frac{22}{9} + i\left( \frac{2}{3}t^2 + \frac{13}{3}t \right) \right] dt
+\]
+
+Στην συνέχεια, ορίζουμε:
+\[
+f(t) = -\frac{8}{9}t^2 + \frac{13}{9}t + \frac{22}{9}, \quad g(t) = \frac{2}{3}t^2 + \frac{13}{3}t
+\]
+
+Και ολοκληρώνουμε ξεχωριστά:
+
+\[
+\int_1^4 f(t) dt = \int_1^4 \left( -\frac{8}{9}t^2 + \frac{13}{9}t + \frac{22}{9} \right) dt
+= \left[ -\frac{8}{27}t^3 + \frac{13}{18}t^2 + \frac{22}{9}t \right]_1^4
+\]
+\[ 
+=-\frac{8}{27}(64) + \frac{13}{18}(16) + \frac{22}{9}(4) - \left[ -\frac{8}{27}(1) + \frac{13}{18}(1) + \frac{22}{9}(1) \right] = \] \[ -\frac{512}{27} + \frac{208}{18} + \frac{88}{9} +\frac{8}{27} - \frac{13}{18} - \frac{22}{9} = 
+\]
+\[
+-\frac{504}{27}+\frac{195}{18}+\frac{66}{9} 
+= -\frac{1008}{54} + \frac{585}{54} + \frac{396}{54} \] \[
+= \frac{-1008 + 585 + 396}{54}
+= \frac{-27}{54}
+= -\frac{1}{2}
+\]
+
+Ομοίως:
+\[
+\int_1^4 g(t) dt = \int_1^4 \left( \frac{2}{3}t^2 + \frac{13}{3}t \right) dt
+= \left[ \frac{2}{9}t^3 + \frac{13}{6}t^2 \right]_1^4
+\]
+\[
+\frac{2}{9}(64) + \frac{13}{6}(16) - \left[ \frac{2}{9} + \frac{13}{6}\right]=
+\]
+\[
+= \frac{128}{18} + \frac{208}{6} - \frac{2}{9} - \frac{13}{6}
+\]
+\[
+= \frac{64}{9} + \frac{104}{3} - \frac{4}{18} - \frac{39}{18}
+\]
+\[
+= \frac{64}{9} + \frac{312}{9} - \frac{4}{18} - \frac{39}{18}
+\]
+\[
+= \frac{376}{9} -  \frac{43}{18}
+\]
+\[
+= \frac{752 - 43}{18} = \frac{709}{18}
+\]
+
+Οπότε καταλήγουμε:
+\[
+\boxed{\int_1^4 f(t)\, dt = -\frac{1}{2}}\] και \[
+\boxed{\int_1^4 g(t)\, dt = \frac{709}{18}}
+\]
+
+Έτσι προκύπτει ότι:
+\[
+I = \left( \frac{1}{3} + i \right) \cdot \left( \int_1^4 f(t) \, dt + i \int_1^4 g(t) \, dt \right)
+= \left( \frac{1}{3} + i \right) \cdot \left( -\frac{1}{2} + i \cdot \frac{709}{18} \right)
+\]
+
+\[
+= -\frac{712}{18} + i \cdot \frac{682}{54}
+= -\frac{356}{9} + i \cdot \frac{341}{27}
+\]
+$$\boxed{I = \int_c (z^2 + 3z)dz= -\frac{356}{9} + i \cdot \frac{341}{27} }$$
+
+\item Θα βρούμε την παραμετρική παράσταση της καμπύλης. Το τυχαίο σημείο $Μ$,
+είναι εικόνα του μιγαδικού αριθμού $z = x + iy$ όπου $y = x^2$.
+Αν θέσουμε $x = t$, προκύπτει η παραμετρική παράσταση:\\
+$$z = x + iy = t + it^2 \Rightarrow z = t + it^2 \quad(1)$$
+Στο σημείο $A(1,1)$ έχουμε:\\
+$z = 1 + 1i$, οπότε η $(1) \Rightarrow 1 + 1i = t_A + it^2_A \Rightarrow t_A = 1 \quad(2)$\\
+Στο σημείο $B(2,4)$ έχουμε:
+$z = 2 + 4i$, οπότε η $(1) \Rightarrow 2 + 4i = t_B + it^2_B$
+$$
+\begin{cases}
+    t_B=2\\
+    t_B^2=4
+\end{cases}
+\Rightarrow t_B=2 \quad (3)$$
+Είναι $dz=\frac{dz}{dt}dt=\frac{d(t+it^2)}{dt}dt=(1+2it)dt$\\
+Επομένως:
+$$I = \int_c (z^2 + 3z)dz=\int_1^2\left[(t + it^2)^2 + 3(t + it^2)\right](1+2it)dt$$
+
+Αρχικά υπολογίζουμε:
+
+\begin{align*}
+z^2 &= (t + it^2)^2 = t^2 + 2it^3 + i^2 t^4 = -t^4 + t^2 + 2it^3 \\
+3z &= 3(t + it^2) = 3t + 3it^2 \\
+z^2 + 3z &= -t^4 + t^2 + 3t + i(2t^3 + 3t^2)
+\end{align*}
+
+Πολλαπλασιάζουμε με \( dz = (1 + 2it)dt \):
+
+\[
+(z^2 + 3z)(1 + 2it) = \left(-t^4 + t^2 + 3t + i(2t^3 + 3t^2)\right)(1 + 2it)
+\]
+
+Θέτουμε:
+\[
+Γ = -t^4 + t^2 + 3t, \quad Δ = 2t^3 + 3t^2
+\]
+
+Τότε:
+\begin{align*}
+(z^2 + 3z)(1 + 2it)
+&= (Γ + iΔ)(1 + 2it) \\
+&= Γ(1 + 2it) + iΔ(1 + 2it) \\
+&= Γ + 2iΓt + iΔ - 2Δt \\
+&= (Γ - 2Δt) + i(2Γt + Δ)
+\end{align*}
+
+Αναπτύσσουμε:
+
+\begin{align*}
+Γ - 2Δt &= (-t^4 + t^2 + 3t) - 2t(2t^3 + 3t^2)
+= -5t^4 - 6t^3 + t^2 + 3t \\
+2Γt + Δ &= 2t(-t^4 + t^2 + 3t) + (2t^3 + 3t^2)
+= -2t^5 + 4t^3 + 9t^2
+\end{align*}
+
+Άρα:
+\[
+(z^2 + 3z)(1 + 2it) = (-5t^4 - 6t^3 + t^2 + 3t) + i(-2t^5 + 4t^3 + 9t^2)
+\]
+
+Τώρα επιστρέφουμε πίσω στο ολοκλήρωμα $I$, ολοκληρώνοντας από το $1$ έως το $2$:
+
+\[
+I = \int_1^2 (z^2 + 3z)(1 + 2it) \, dt
+= \int_1^2 \left(-5t^4 - 6t^3 + t^2 + 3t + i(-2t^5 + 4t^3 + 9t^2) \right) dt
+\]
+
+Σπάμε το ολοκλήρωμα σε δύο ολοκληρώματα, θα πάρουμε ένα για το πραγματικό μέρος και ένα για το φανταστικό:
+
+\begin{align*}
+I_{\text{Re}}=
+\int_1^2 (-5t^4 - 6t^3 + t^2 + 3t) dt
+&= \left[ -t^5 - \frac{3}{2}t^4 + \frac{1}{3}t^3 + \frac{3}{2}t^2 \right]_1^2 \\
+&= \left( -32 - 24 + \frac{8}{3} + 6 \right) - \left( -1 - \frac{3}{2} + \frac{1}{3} + \frac{3}{2} \right) \\
+&= \left( -50 + \frac{8}{3} \right) - \left( -1 + \frac{1}{3} \right)
+= -\frac{142}{3} + \frac{2}{3}
+= -\frac{140}{3}
+\end{align*}
+
+\begin{align*}
+I_{\text{Im}}=
+\int_1^2 (-2t^5 + 4t^3 + 9t^2) dt
+&= \left[ -\frac{1}{3}t^6 + t^4 + 3t^3 \right]_1^2 \\
+&= \left( -\frac{64}{3} + 16 + 24 \right) - \left( -\frac{1}{3} + 1 + 3 \right) \\
+&= \left( \frac{56}{3} \right) - \left( \frac{11}{3} \right)
+= \frac{45}{3} = 15
+\end{align*}
+
+Εν τέλη, προκείπτει ότι:
+
+\[
+\boxed{
+I =  \int_c (z^2 + 3z)dz=-\frac{140}{3} + 15i
+}
+\]
+
+    \end{enumerate}
+    \item (Μονάδες 10)
+    \subsubsection*{Εκφώνηση}
+Να δειχθεί ότι: $$\int_c \frac{dz}{z^2(z^2 + 16)} = 0,$$
+για κάθε $z \in \Omega$, όπου $\Omega$ είναι ο τόπος που περικλείεται από τους κύκλους $|z| = 2$ και $|z| = 3$ με τον κύκλο $|z| = 3$ θετικά προσανατολισμένο και τον κύκλο $|z| = 2$ αρνητικά. Η καμπύλη $c$ είναι ο κύκλος $|z| = 2.5$.
+
+\emph{Υπόδειξη:} Να χρησιμοποιηθεί το θεώρημα Cauchy-Goursat.
+
+\subsubsection*{Λύση}
+
+Η εξίσωση $$
+z^2(z^2 + 16) = z^2(z + 4i)(z - 4i) \quad (1)
+$$ έχει ρίζες τις $$z_1 = 0 \ \text{(διπλή ρίζα)}, \quad z_2 = 4i, \quad z_3 = -4i$$ για τις οποίες ισχύει ότι:\\
+$$|z_1| = 0 \quad \text{και} \quad |z_2| = |z_3|= 4, $$ δηλαδή τα σημεία $z_1,z_2,z_3$ βρίσκονται εκτός της περιοχής $\Omega$.\\
+Επιπλέον, η καμπύλη \( c \) είναι ο κύκλος \( |z| = 2.5 \), δηλαδή βρίσκεται εξ ολοκλήρου μέσα στον δακτύλιο \( \Omega = \{ z \in \mathbb{C} \mid 2 < |z| < 3 \} \).\\
+Συνεπώς, όλα τα σημεία στα οποία εξίσωση $(1)$ μηδενίζεται βρίσκονται εκτός της περιοχής που περικλείεται από την καμπύλη \( c \).\\
+Επίσης, η συνάρτηση:
+\[
+f(z) = \frac{1}{z^2(z^2 + 16)} = \frac{1}{z^2(z + 4i)(z - 4i)}
+\]
+
+ολόμορφη στο εσωτερικό και πάνω στην καμπύλη \( c \), δηλαδή πληροί τις προϋποθέσεις του Θεωρήματος Cauchy-Goursat. Συνεπώς, το ολοκλήρωμα είναι μηδέν:
+\[
+\boxed{
+\int_C \frac{dz}{z^2(z^2 + 16)} = 0.
+}
+\]
+
+\item (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να χρησιμοποιηθεί ο ολοκληρωτικός τύπος Cauchy για παραγώγους για τον υπολογισμό των
+ακόλουθων ολοκληρωμάτων γύρω από τον κύκλο $c: |z| = 1$
+\begin{itemize}
+    \item[(i)] $ \oint_c {\frac{z^2}{(2z - 1)^2} \, dz}$\\
+    \item[(ii)] $\oint_c z^{-2} e^{-z} \sin z \, dz$\\
+\end{itemize}
+\subsubsection*{Λύση}
+
+Έστω ο κύκλος $c : |z| = 1$ θετικά προσανατολισμένος.
+
+\begin{itemize}
+    \item[(i)] Έχουμε ότι:
+    $$\frac{z^2}{(2z - 1)^2}
+    = \frac{z^2}{(2(z - \frac{1}{2}))^2} = \frac{z^2}{4(z - \frac{1}{2})^2}$$
+    Η συνάρτηση $f(z)=\frac{z^2}{4}$ είναι ολόμορφη στο $\mathbb{C}$ και το σημείο $z_0=\frac{1}{2} \in εσ(c)$, οπότε από τον ολοκληρωτικό τύπο του Cauchy για παραγώγους
+    $$f^{(n)}(z_0) = \frac{n!}{2\pi iδ_γ(z_0)} \oint_c \frac{f(z)}{(z - z_0)^{n+1}} \, dz$$
+    , με $n=1$, λαμβάνουμε:
+    $$\oint_c \frac{z^2}{4(z - \frac{1}{2})^2} \, dz=\frac{2\pi i}{1!}f'\left(\frac{1}{2}\right)δ_γ\left(\frac{1}{2}\right) =  2\pi i\cdot\frac{1}{4}\cdot1=\boxed{\frac{\pi i}{2}}$$
+
+    καθώς:
+    \[
+    f'(z) = \frac{z}{2} \overset{z=\frac{1}{2}}{\Rightarrow} f'\left(\frac{1}{2}\right) = \frac{1}{4}
+    \]
+
+    \item[(ii)] Έχουμε ότι:
+    \[
+    z^{-2} e^{-z} \sin z=\frac{e^{-z} \sin z}{z^{2}}
+    \]
+    Η συνάρτηση \( f(z) = e^{-z} \sin z \) είναι ολόμορφη στο $\mathbb{C}$ και το σημείο $z_0=0 \in εσ(c)$, οπότε από τον ολοκληρωτικό τύπο του Cauchy για παραγώγους
+    $$f^{(n)}(z_0) = \frac{n!}{2\pi iδ_γ(z_0)} \oint_c \frac{f(z)}{(z - z_0)^{n+1}} \, dz$$
+    , με $n=1$, λαμβάνουμε::
+    $$
+    \oint_c \frac{e^{-z} \sin z}{z^2} \, dz=\frac{2\pi i}{1!}f'\left(0\right)δ_γ\left(0\right) =  2\pi i\cdot1\cdot1=\boxed{2\pi i}
+    $$
+    εφόσον:
+    \[
+    f'(z) = -e^{-z} \sin z + e^{-z} \cos z = e^{-z}(\cos z - \sin z)
+    \overset{z=0}{\Rightarrow} f'(0) = 1
+    \]
+    \end{itemize}
+\end{enumerate} 
+\subsection*{Άσκηση 3.}
+\begin{enumerate}[label=(\alph*)]
+    \item (Μονάδες 10)
+    \subsubsection*{Εκφώνηση}
+
+Να εξεταστεί ως προς τη σύγκλιση η δυναμοσειρά
+\[
+\sum_{n=1}^{\infty} \frac{(z + 3)^{n - 1}}{(n + 1)^3 \cdot 3^n}.
+\]
+
+\emph{Υπόδειξη:} Να χρησιμοποιηθεί το θεώρημα Cauchy–Hadamard. Να εξεταστούν οι περιπτώσεις \( |z - z_0| < R \), \( |z - z_0| = R \).
+
+\subsubsection*{Λύση}
+
+Παρατηρούμε ότι η δυναμοσειρά
+$$\sum_{n=1}^{\infty} \frac{(z + 3)^{n - 1}}{(n + 1)^3 \cdot 3^n}$$είναι στη μορφή:
+$$\sum_{n=1}^{\infty} b_n (z - z_0)^{n - 1}$$
+Άρα, καταλαβαίνουμε τα εξής για το κέντρο και τους συντελεστές της δυναμοσειράς αντίστοιχα:
+$$ z_0 = -3 \text{ και } b_n = \frac{1}{(n + 1)^3 \cdot 3^n}.$$
+
+Για να εφαρμόσουμε το Θεώρημα Cauchy–Hadamard, μετασχηματίζουμε τη σειρά στην εξής μορφή:
+\[
+\sum_{n=0}^{\infty} a_n (z + 3)^n,
+\]
+οπότε ορίζουμε:
+\[
+a_n = \frac{1}{(n + 2)^3 \cdot 3^{n + 1}}.
+\]
+
+Επιπλέον, γνωρίζουμε ότι:
+\[
+ρ = \limsup_{n \to \infty} |a_n|^{1/n}.
+\]
+
+Έχουμε:
+\[
+|a_n| = \frac{1}{(n + 2)^3 \cdot 3^{n + 1}} \Rightarrow |a_n|^{1/n} = \frac{1}{(n + 2)^{3/n} \cdot 3^{(n + 1)/n}}.
+\]
+
+Παρατηρούμε ότι καθώς το $n \to \infty$:
+\[
+(n + 2)^{3/n} \to 1, \quad \text{και} \quad 3^{(n + 1)/n} = 3^{1 + \frac{1}{n}} \to 3.
+\]
+
+Άρα:
+\[
+ρ=\limsup_{n \to \infty} |a_n|^{1/n} = \frac{1}{3}
+\]
+και επειδή $0<ρ<\infty$ έχουμε ότι η ακτίνας σύγκλισης της δυναμοσειράς ισούται με:
+$$R=\frac{1}{ρ}$$
+Έτσι:
+$$\boxed{R=3}$$
+Τώρα, θα διακρίνουμε δύο περιπτώσεις:\\
+
+
+Πρώτα, για  \( |z + 3| < 3 \) δηλαδή \( |z - z_0| < R \):  
+  Η σειρά συγκλίνει απόλυτα.\\
+  Έπειτα, για \( |z + 3| = 3 \) δηλαδή \( |z - z_0| = R \):  
+  Αυτό σημαίνει ότι το \( z \) βρίσκεται στο σύνορο του κύκλου σύγκλισης. Εδώ δεν μπορούμε να καταλήξουμε σε γενικό συμπέρασμα καθώς η σύγκλιση πρέπει να εξεταστεί σημειακά και χωριστά για κάθε τέτοιο \( z \). Άρα δεν γνωρίζουμε εάν η σειρά συγκλίνει
+\item (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+
+Να αναπτυχθεί σε σειρά Laurent η συνάρτηση
+\[
+f(z) = \frac{1}{(z - 1)(z - 2)}
+\]
+στο δακτύλιο \( 1 < |z| < 2 \).
+
+\subsubsection*{Λύση}
+
+Αρχικά, σπάμε το κλάσμα σε απλά κλάσματα::
+\[
+f(z) = \frac{1}{(z - 1)(z - 2)} = -\frac{1}{z - 1} + \frac{1}{z - 2}.
+\]
+
+Θα αναπτύξουμε κάθε όρο σε κατάλληλη σειρά γύρω από το 0.\\
+Για $|z| > 1$:\\
+$$
+-\frac{1}{z - 1} = -\frac{1}{z} \cdot \frac{1}{1 - \frac{1}{z}}=-\frac{1}{z}\sum_{n=0}^\infty \left(\frac{1}{z}\right)^n= -\sum_{n=0}^{\infty} \frac{1}{z^{n+1}}$$
+Για $|z| < 2$:\\
+$$
+\frac{1}{z - 2} = -\frac{1}{2} \cdot \frac{1}{1 - \frac{z}{2}}= -\frac{1}{2}\cdot\sum_{n=0}^{\infty} \left( \frac{z}{2} \right)^n = -\frac{1}{2}\cdot \sum_{n=0}^{\infty} \frac{z^n}{2^n}=-\sum_{n=0}^{\infty} \frac{z^n}{2^{n+1}}$$
+Τελικά:
+\[
+f(z) = \boxed{-\sum_{n=0}^{\infty} \frac{1}{z^{n+1}} - \sum_{n=0}^{\infty} \frac{z^n}{2^{n+1}}}, \quad \text{στο δακτύλιο } 1 < |z| < 2.
+\]
+\end{enumerate}
+
+\subsection*{Άσκηση 4.}
+\begin{enumerate}[label=(\alph*)]
+    
+\item (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+
+Να χαρακτηριστούν τα ανώμαλα σημεία της συνάρτησης 
+\[
+f(z) = \frac{\sin z}{z^3 + z^2 - z - 1}.
+\]
+
+\subsubsection*{Λύση}
+
+Η συνάρτηση \( f(z) \) είναι ολόμορφη παντού εκτός από τα σημεία όπου ο παρανομαστής μηδενίζεται.
+
+Πρώτα, λοιπόν, θα βρούμε τις ρίζες του παρανομαστή, καθώς τα ανώμαλο σημεία βρίσκονται εκεί που μηδενίζεται ο παρανομαστής. Οπότε:
+\[
+z^3 + z^2 - z - 1 = 0 \Rightarrow
+z^2(z + 1) - (z + 1) =0 \] \[\Rightarrow (z^2 - 1)(z + 1) =0 \Rightarrow (z - 1)(z + 1)^2=0.
+\]
+
+Άρα οι ρίζες είναι:
+\[
+z = 1, \quad z = -1 \text{ (διπλή ρίζα)}.
+\]
+
+Τα σημεία \( z = 1 \) και \( z = -1 \) είναι μεμονωμένα ανώμαλα σημεία. Για να χαρακτηρίσουμε το κάθε μεμονωμένο ανώμαλο σημείο, θα χρειαστεί να υπολογίσουμε το όριο:
+$$\lim_{z\to z_0}f(z)$$
+
+- Για \( z = 1 \):
+$$\lim_{z\to z_0}f(z) = \lim_{z\to 1}\frac{\sin z}{z^3 + z^2 - z - 1}=\lim_{z\to 1}\frac{\sin z}{(z - 1)(z + 1)^2}$$ 
+$$\lim_{z\to 1}\left(\frac{1}{(z - 1)}\cdot\frac{\sin z}{(z + 1)^2}\right)=\frac{1}{(1 - 1)}\cdot\frac{\sin 1}{(1 + 1)^2}=\frac{1}{0}\cdot\frac{\sin 1}{4}=\infty\cdot\frac{\sin 1}{4}$$
+Άρα:
+$$ \boxed{\lim_{z\to 1}\frac{\sin z}{z^3 + z^2 - z - 1}= \infty}$$
+που σημαίνει ότι το σημείο είναι $z=1$ είναι απλός πόλος.
+
+- Για \( z = -1 \):
+$$\lim_{z\to z_0}f(z) = \lim_{z\to -1}\frac{\sin z}{z^3 + z^2 - z - 1}=\lim_{z\to -1}\frac{\sin z}{(z - 1)(z + 1)^2}$$ 
+$$\lim_{z\to -1}\left(\frac{1}{(z + 1)^2}\cdot\frac{\sin z}{(z - 1)}\right)=\frac{1}{\left(1 +(- 1)\right)^2}\cdot\frac{\sin 1}{(-1- 1)}=\frac{1}{0}\cdot\frac{\sin 1}{-2}=\infty\cdot\frac{\sin 1}{-2}$$
+Άρα:
+$$ \boxed{\lim_{z\to -1}\frac{\sin z}{z^3 + z^2 - z - 1}= \infty}$$
+
+$$\lim_{z\to z_0}(z-z_0)f(z) = \lim_{z\to -1}(z+1)\cdot\frac{\sin z}{z^3 + z^2 - z - 1}=\lim_{z\to -1}(z+1)\cdot\frac{\sin z}{(z - 1)(z + 1)^2}$$ 
+$$\lim_{z\to -1}\left(\frac{1}{(z + 1)}\cdot\frac{\sin z}{(z - 1)}\right)=\frac{1}{\left(1 +(- 1)\right)}\cdot\frac{\sin 1}{(-1- 1)}=\frac{1}{0}\cdot\frac{\sin 1}{-2}=\infty\cdot\frac{\sin 1}{-2}$$
+Άρα:
+$$ \boxed{\lim_{z\to -1}(z+1)\cdot\frac{\sin z}{z^3 + z^2 - z - 1}= \infty}$$
+
+$$\lim_{z\to z_0}(z-z_0)^2f(z) = \lim_{z\to -1}(z+1)^2\cdot\frac{\sin z}{z^3 + z^2 - z - 1}=\lim_{z\to -1}(z+1)^2\cdot\frac{\sin z}{(z - 1)(z + 1)^2}$$ 
+$$\lim_{z\to -1}\frac{\sin z}{(z - 1)}=\frac{\sin 1}{(-1- 1)}=\frac{\sin 1}{-2}=-\frac{\sin 1}{2}$$
+Άρα:
+$$ \boxed{\lim_{z\to -1}(z+1)^2\cdot\frac{\sin z}{z^3 + z^2 - z - 1}= -\frac{\sin 1}{2}\ne 0} $$
+Τελικά καταλήγουμε στο συμπέρασμα ότι που σημαίνει ότι το σημείο είναι $z=-1$ είναι πόλος 2ης τάξης.
+\item (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+
+Δίνεται η συνάρτηση:
+\[
+f(z) = \frac{z - \sinh z}{z^2}.
+\]
+Να προσδιοριστεί το είδος της ανωμαλίας του σημείου \( z_0 = 0 \) για τη \( f(z) \).\\
+Δίνεται η ανάπτυξη σε δυναμοσειρά:
+\[
+\sinh z = \sum_{n=0}^{\infty} \frac{z^{2n+1}}{(2n+1)!} = z + \frac{z^3}{3!} + \frac{z^5}{5!} + \cdots
+\]
+
+\subsubsection*{Λύση}
+
+Χρησιμοποιώντας τη δυναμοσειρά Taylor της \( \sinh z \), η \( f(z) \) γίνεται:
+
+\[
+f(z) = \frac{z - \sinh z}{z^2} = \frac{z - \left(z + \frac{z^3}{3!} + \frac{z^5}{5!} + \cdots \right)}{z^2}
+\]
+
+
+\[
+f(z) = \frac{-\left(\frac{z^3}{3!} + \frac{z^5}{5!} + \cdots\right)}{z^2} = -\left(\frac{z}{3!} + \frac{z^3}{5!} + \cdots\right)
+\]
+
+Άρα η \( f(z) \) γράφεται ως:
+\[
+f(z) = -\sum_{n=1}^{\infty} \frac{z^{2n-1}}{(2n+1)!}
+\]
+Προκειμένου να χαρακτηρίσουμε το μεμονωμένο ανώμαλο σημείο \( z_0 = 0 \) θα υπολογίσουμε το όριο: $$\lim_{z\to z_0}f(z)$$
+Έτσι, έχουμε:
+$$
+\lim_{z\to z_0}f(z)=\lim_{z\to 0}\left(-\sum_{n=1}^{\infty} \frac{z^{2n-1}}{(2n+1)!}\right)=-\sum_{n=1} ^{\infty} \lim_{z\to 0} \frac{z^{2n-1}}{(2n+1)!}$$$$= -\sum_{n=1}^{\infty} \frac{0^{2n-1}}{(2n+1)!}=0 \Rightarrow \boxed{\lim_{z\to z_0}f(z)=0 \in \mathbb{C}}
+$$
+Εν τέλη, αφού το όριο υπάρχει στο $\mathbb{C}$, το $z_0=0$ είναι επουσιώδης ανωμαλία.
+
+\item (Μονάδες 5)
+
+\subsubsection*{Εκφώνηση}
+
+Να υπολογιστούν τα ολοκληρωτικά υπόλοιπα της συνάρτησης
+\[
+f(z) = \frac{1}{(z - 1)(2 - z)}
+\]
+στα σημεία \( z_1 = 1 \), \( z_2 = 2 \), σύμφωνα με τις προτάσεις α) 6.2.9 και β) 6.2.10.
+
+\subsubsection*{Λύση}
+
+Αρχικά μετασχηματίζουμε την \( f(z) \):
+\[
+f(z) = \frac{1}{(z - 1)(2 - z)} = -\frac{1}{(z - 1)(z - 2)}.
+\]
+
+Η \( f(z) \) έχει απλούς πόλους στα σημεία \( z = 1 \) και \( z = 2 \).\\
+\\
+
+Σύμφωνα με την πρόταση α) 6.2.9\\
+\\
+Αν η \( f \) έχει ένα πόλο τάξεως \( k \) στο \( z_0 \), τότε
+\[
+\operatorname{Res}(f, z_0) =
+\lim_{z \to z_0}
+\frac{1}{(k-1)!} \cdot \frac{d^{k-1}}{dz^{k-1}}
+\left[ (z - z_0)^k f(z) \right]
+\]
+Η σχέση για $k=1$ γράφεται:\\
+$$\operatorname{Res}(f, z_0) =
+\lim_{z \to z_0}
+(z - z_0)f(z)$$
+και δίνει το ολοκληρωτικό υπόλοιπο της $f$ στον απλό πόλο $z_0$.\\
+\\
+Τώρα θα εξατάσουμε την κάθε περίπτωση για τους δύο διαφορετικούς πόλους.\\
+\\
+Για $z_0=1$:
+$$\operatorname{Res}(f, 1) =
+\lim_{z \to 1}
+(z - 1)f(z)=\lim_{z \to 1}\left[
+(z - 1)\left(-\frac{1}{(z - 1)(z - 2)}\right)\right]$$
+$$\operatorname{Res}(f, 1) =\lim_{z \to 1}\left(-\frac{1}{(z - 2)}\right)=-\frac{1}{1-2}=-\frac{1}{-1}$$
+$$\boxed{\operatorname{Res}(f, 1) =1}$$
+Για $z_0=2$:
+$$\operatorname{Res}(f, 2) =
+\lim_{z \to 2}
+(z - 2)f(z)=\lim_{z \to 2}\left[
+(z - 2)\left(-\frac{1}{(z - 1)(z - 2)}\right)\right]$$
+$$\operatorname{Res}(f, 2) =\lim_{z \to 2}\left(-\frac{1}{(z - 1)}\right)=-\frac{1}{2-1}=-\frac{1}{1}$$
+$$\boxed{\operatorname{Res}(f, 2) =-1}$$
+Σύμφωνα με την πρόταση β) 6.2.10:\\
+\\
+Έστω \( f(z) = \frac{p(z)}{q(z)} \), όπου οι συναρτήσεις \( p(z) \) και \( q(z) \) είναι ολόμορφες στο \( z_0 \) και η \( q(z) \) έχει απλή ρίζα στο \( z_0 \), ενώ \( p(z_0) \neq 0 \). Τότε ισχύει:
+\[
+\operatorname{Res}(f, z_0) = \frac{p(z_0)}{q'(z_0)}
+\]
+\\
+Ξανά, θα εξατάσουμε την κάθε περίπτωση για τους δύο διαφορετικούς πόλους.\\
+\\
+Η συνάρτηση είναι της μορφής:
+\[
+f(z) = \frac{p(z)}{q(z)}, \quad \text{όπου } p(z) = -1, \quad q(z) = (z - 1)(z - 2).
+\]
+
+Υπολογίζουμε την παράγωγο του παρονομαστή:
+\[
+q'(z) = (z - 2) + (z - 1) = 2z - 3.
+\]
+
+
+Για \( z_0 = 1 \):
+\[
+q'(1) = 2(1) - 3 = -1, \quad \] Άρα:\[ \operatorname{Res}(f, 1) = \frac{p(1)}{q'(1)} = \frac{-1}{-1}.
+\]
+$$\boxed{\operatorname{Res}(f, 1) =1}$$
+
+Για \( z_0 = 2 \):
+\[
+q'(2) = 2(2) - 3 = 1, \quad \] Άρα:\[ \operatorname{Res}(f, 2) = \frac{p(2)}{q'(2)} = \frac{-1}{1}.
+\]
+$$\boxed{\operatorname{Res}(f, 2) =-1}$$
+
+
+\item (Μονάδες 5)
+
+\subsubsection*{Εκφώνηση}
+
+Να υπολογιστούν τα ολοκληρωτικά υπόλοιπα της συνάρτησης
+\[
+f(z) = \frac{e^{1/z}}{1 - z}
+\]
+στα σημεία ανωμαλίας της καθώς και το ολοκλήρωμα της στον θετικά προσανατολισμένο κύκλο \( |z| = R \).\\
+
+Δίνεται:
+\[
+e^{1/z} = 1 + \frac{1}{z} + \frac{1}{2! z^2} + \frac{1}{3! z^3} + \cdots
+\quad \] και \[ \quad
+\frac{1}{1 - z} = 1 + z + z^2 + z^3 + \cdots
+\]
+
+\emph{Υπόδειξη:} Να γίνει εφαρμογή του Ορισμού 6.2.5.
+
+\subsubsection*{Λύση}
+
+Η συνάρτηση $f$ έχει τα εξής ανώμαλα σημεία:\\
+\\
+- Το \( z = 0 \) είναι ουσιώδης ανωμαλία της συνάρτησης $f$, καθώς το όριο $$\lim_{z\to 0}e^{1/z}$$ δεν υπάρχει στο $\mathbb{C} \cup \{\infty\}$.\\
+Το όριο αυτό δεν υπάρχει, διότι ανεξάρτητα από τη διαδρομή με την οποία το \( z \) τείνει στο 0 στο μιγαδικό επίπεδο,  η τιμή του \( e^{1/z} \)  θα έπρεπε να συγκλίνει στο ίδιο σημείο, κάτι που δεν συμβείνει αφού:\\
+Αν \( z = x > 0 \), τότε \( \frac{1}{z} = \frac{1}{x} \to +\infty \Rightarrow e^{1/z} \to +\infty \)\\
+Αν \( z = -x < 0 \), τότε \( \frac{1}{z} = \frac{1}{-x} \to -\infty \Rightarrow e^{1/z} \to 0 \)\\
+\\
+- Το \( z = 1 \) είναι απλός πόλος της συνάρτησης $f$, εφόσον είναι το σημείο που μηδενίζεται ο παρανομαστής. \\
+
+Τώρα, θα υπολογίσουμε το ολοκληρωτικό υπόλοιπο σε καθένα από τα δύο σημεία.\\
+
+Στο \( z = 1 \):\\
+
+Θα εφαρμόσουμε την πρόταση 6.2.10, μιας και η \( e^{1/z} \) είναι ολόμορφη στο \( z = 1 \). Άρα:
+
+\[
+\operatorname{Res}(f, 1) = \lim_{z \to 1} (z - 1) \cdot \frac{e^{1/z}}{1 - z}
+= \lim_{z \to 1} \left( - e^{1/z} \right)
+= -e
+\]
+\\
+Στο \( z = 0 \):\\
+
+Θα χρησιμοποιούμε τα αναπτύγματα Laurent που μας έχουν δοθεί. Έτσι:
+
+\[
+f(z) = e^{1/z} \cdot \frac{1}{1 - z} =
+\left( 1 + \frac{1}{z} + \frac{1}{2! z^2} + \cdots \right)
+\cdot \left( 1 + z + z^2 + \cdots \right)
+\]
+
+Τα γράφουμε σε μορφή σειρών και κάνουμε τους πολλαπλασιασμούς:
+\[
+f(z) = \left( \sum_{n=0}^{\infty} \frac{1}{n! z^n} \right)
+\cdot \left( \sum_{m=0}^{\infty} z^m \right)
+=
+\sum_{n=0}^{\infty}\sum_{m=0}^{\infty}\frac{1}{n! }z^{m-n}
+\]
+
+Για να βρούμε το υπόλοιπο στο \( z = 0 \), βρίσκουμε τον συντελεστή του \( \frac{1}{z} \), δηλαδή τον \( a_{-1} \), όπου θα ισχύει:\\
+$$m-n=-1 \Rightarrow m=n-1$$
+Οπότε:
+$$a_{-1} = \sum_{n=1}^{\infty} \frac{1}{n!} = e - 1$$
+\\
+Σύμφωνα με τον ορισμό 6.2.5:\\
+\\
+Οι συντελεστές \( a_n \) του αναπτύγματος Laurent της \( f \) δίνονται από τον τύπο:
+\[
+a_n = \frac{1}{2\pi i} \int_C \frac{f(z)}{(z - z_0)^{n+1}} \, dz, \quad n = 0, \pm1, \pm2, \ldots
+\]
+όπου \( C \) είναι οποιοσδήποτε κύκλος \( |z - z_0| = r \) δεξιά προσανατολισμένος, με \( 0 < r < R \).
+
+Επομένως, για \( n = -1 \), έχουμε:
+\[
+\int_C f(z) \, dz = 2\pi i \, a_{-1} = 2\pi i \, \operatorname{Res}(f, z_0)
+\]
+
+Άρα:
+\[
+\boxed{a_{-1}= \operatorname{Res}(f, 0) = e - 1}
+\]
+
+Τέλος, για να υπολογίσουμε το ολοκλήρωμα της $f$ στον θετικά προσανατολισμένο κύκλο \( |z| = R \), θα χρησιμοποιήσουμε και πάλι τον ορισμό 6.2.5, απλά με την διαφοροποίηση ότι θα αθροίσουμε τα δύο ολοκληρωτικά υπόλοιπα που έχουμε ήδη υπολογίσει προηγουμένως.
+Έτσι:
+\[
+\int_C f(z)\, dz = 2\pi i \cdot \left( \operatorname{Res}(f, 0) + \operatorname{Res}(f, 1) \right)
+= 2\pi i \cdot \left( (e - 1) + (-e) \right)
+= 2\pi i \cdot (-1)
+\]
+$$\boxed{\int_C \frac{e^{1/z}}{1 - z}\, dz =-2\pi i}$$
+
+\end{document}

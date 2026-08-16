@@ -1,0 +1,853 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+%\usepackage[LGR]{fontenc}
+%\usepackage[T1]{fontenc}
+\usepackage[greek,english]{babel}
+\usepackage{alphabeta}
+\usepackage{amsmath}
+\usepackage{cancel}
+\usepackage{amsfonts} 
+\title{Εφαρμοσμένα Μαθηματικά}
+\author{Αμαρυλλίς Παπουτσά}
+\date{Μάρτιος 2025}
+\begin{document}
+\maketitle
+\section*{ΕΡΓΑΣΙΑ 2η}
+\subsection*{Άσκηση 1}
+$(a)$ (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να λυθεί η ακόλουθη Διαφορική εξίσωση με τη μέθοδο των απροσδιόριστων συντελεστών για την εύρεση της γενικής λύσης
+\begin{equation*}
+    y'' + 4y = xe^x + x\sin 2x
+\end{equation*}
+\subsubsection*{Λύση}
+Πρώτα θα λύσουμε την αντίστοιχη ομογενή εξίσωση η οποία είναι η εξής:
+\begin{equation*}
+    y'' + 4y = 0
+\end{equation*}
+Θέτουμε $y=e^{rt}$ με $y'=re^{rt}$ με και $y''=r^2e^{rt}$. Οπότε η χαρακτηριστική εξίσωση που προκείπτει είναι:
+\begin{equation*}
+    r^2 + 4 = 0 \Rightarrow r = \pm 2i.
+\end{equation*}
+Άρα έχουμε δύο μιγαδικές λύσεις $r_1 = 0+ 2i$ και $r_2 = 0- 2i$ και έτσι καταλήγουμε να έχουμε τις εξής δύο λύσεις:\\
+$$y_1 = \cos 2x$$ $$y_2=\sin 2x$$
+Επομένως, γενική λύση της ομογενούς εξίσωσης είναι:
+\begin{equation*}
+    y_0 = c_1\cos 2x + c_2\sin 2x.
+\end{equation*}
+Σύμφωνα με το Πίνακα προκύπτει η εξής ιδιάζουσα λύση:
+\begin{equation*}
+    y_p = (Ax + B)e^x + x[(Cx + D)\cos 2x + (Ex + F)\sin 2x]
+\end{equation*}
+Την οποία μπορούμε να σπάσουμε και ως εξής:\\
+$y_{p_{1}}=(Ax + B)e^x$ και $y_{p_{2}}=x[(Cx + D)\cos 2x + (Ex + F)\sin 2x]$\\
+Τώρα υπολογίζουμε την πρώτη και δεύτερη παράγωγο της $y_{p_{}}$ και $y_{p_{2}}$ αντίστοιχα και στη συνέχεια αντικαθιστούμε στην αρχική σχέση.\\
+Η πρώτη παράγωγος
+$$ y_{p_{1}}'​=(Ax+B)'e^x+(Ax+B)(e^x)'=Ae^x+(Ax+B)e^x$$
+$$y_{p_{2}}'​= (Cx + D)\cos 2x + (Ex + F)\sin 2x $$ $$+ x[C\cos 2x - 2(Cx+D)\sin{2x}+ E\sin 2x  + 2(Ex + F)\cos 2x]  $$
+Η δεύτερη παράγωγος
+$$ y_{p_{1}}''=Ae^x+(Ax+B)'e^x+(Ax+B)(e^x)'= Ae^x+ Ae^x +(Ax+B)e^x$$
+$$y_{p_{2}}''​= 2C\cos 2x - 4(Cx+D)\sin{2x}+ 2E\sin 2x  + 4(Ex + F)\cos 2x $$ $$+ x[-2C\sin 2x -2C\sin{2x}- 4(Cx+D)\cos{2x}+ 2E\cos 2x  + 2E\cos 2x-4(Ex + F)\sin 2x] $$
+Έπειτα εξισώνουμε με την αρχική σχέση και δημιουργούνται οι εξής σχέσεις:
+$$y_{p_1}'' + 4y_{p_1} = xe^x $$
+$$\text{και}$$
+$$y_{p_2}'' +4y_{p_2}= x\sin 2x$$
+\\
+$$Ae^x+ Ae^x +(Ax+B)e^x +4(Ax+B)e^x=xe^x$$
+$$\text{και}$$
+$$ 2C\cos 2x - 4(Cx+D)\sin{2x}+ 2E\sin 2x  + 4(Ex + F)\cos 2x $$ $$+ x[-2C\sin 2x -2C\sin{2x}- 4(Cx+D)\cos{2x}+ 2E\cos 2x  + 2E\cos 2x-4(Ex + F)\sin 2x] $$ $$ +4x[(Cx + D)\cos 2x + (Ex + F)\sin 2x]=x\sin{2x}$$
+\\
+$$Ae^x+ Ae^x +Axe^x+Be^x +4Axe^x+4Be^x=xe^x$$
+$$\text{και}$$
+$$ 2C\cos{2x}-4Cx\sin{2x}-4D\sin{2x}+2E\sin{2x}+4Ex\cos{2x}+4F\cos{2x}$$ $$ -2Cx\sin{2x}-2Cx\sin{2x}-4Cx^2\cos{2x}-4Dx\cos{2x}+2Ex\cos{2x}+2Ex\cos{2x}-4Ex^2\sin{2x}$$ $$-4Fx\sin{2x}+4Cx^2\cos{2x}+4Dx\cos{2x}+4Ex^2\sin{2x}+4Fx\sin{2x}=x\sin{2x}$$
+\\
+$$(A+4A)xe^x+(A+A+B+4B)e^x=xe^x$$
+$$\text{και}$$
+$$(-4C-2C-2C-4F+4F)x\sin{2x} +(4E-4D+2E+2E+4D)x\cos{2x}$$ $$+(-4D+2E)\sin{2x}+(2C+4F)\cos{2x}=x\sin{2x}$$\\
+$$
+\begin{cases}
+ 5A=1\\
+ 2A+5B=0
+\end{cases}
+\Rightarrow
+\begin{cases}
+    A=\frac{1}{5}\\
+    \frac{2}{5}+5B=0\Rightarrow B=-\frac{2}{25}
+\end{cases}
+$$\\
+$$\text{και}$$\\
+$$
+\begin{cases}
+ -8C=1\\
+ 8E=0\\
+ -4D-2E=0
+ \\2C+4F=0
+\end{cases}
+\Rightarrow
+\begin{cases}
+    C=-\frac{1}{8}\\
+    E=0
+    \\D=0\\
+    
+    F=\frac{1}{16}
+\end{cases}
+$$
+Εν τέλη:
+$$y_{p_1}=\left(\frac{1}{5}x-\frac{2}{25}\right)e^x$$\\
+και\\
+$$y_{p_2}=x[-\frac{1}{8}x\cos{2x}+\frac{1}{16}\sin{2x}]$$
+Οπότε:
+$$y_p =y_{p_1}+y_{p_2}=\left(\frac{1}{5}x-\frac{2}{25}\right)e^x+x[-\frac{1}{8}x\cos{2x}+\frac{1}{16}\sin{2x}]$$\\
+Και έτσι η τελική γενική λύση της Διαφορικής Εξίσωσης είναι:
+$$y(x) = y_0 +y_p = c_1\cos 2x + c_2\sin 2x +\left(\frac{1}{5}x-\frac{2}{25}\right)e^x+x[-\frac{1}{8}x\cos{2x}+\frac{1}{16}\sin{2x}]$$\\
+$(b)$ (Μονάδες 10)\\
+\subsubsection*{Εκφώνηση}
+Να λυθεί το ακόλουθο πρόβλημα Αρχικών Τιμών\\
+$$\begin{cases}
+y'''=y\\
+y(0) = 1, \ y'(0) = y''(0) = 0.
+\end{cases}$$
+\subsubsection*{Λύση}
+Η ΔΕ είναι μία ομογενής 3ης τάξης, άρα η χαρακτηριστική εξίσωση που προκείπτει είναι:
+$$r^3 - 1 = 0$$
+Με σχήμα Horner καταλήγουμε στην εξής παραγοντοποιημένη μορφή:
+$$(r-1)(r^2+r+1)=0$$
+Με τη βοήθεια της Διακρίνουσας βρίσκουμε τις εξής μιγαδικές λύσεις του τριωνύμου:
+$$r_1 = -\frac{1}{2} + i\frac{\sqrt{3}}{2} \quad  \text{και} \quad r_2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2}$$
+
+Οπότε οι τρεις ρίζες είναι οι παρακάτω:
+\begin{equation*}
+    r_0 = 1, \quad r_1 = -\frac{1}{2} + i\frac{\sqrt{3}}{2}, \quad r_2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2}.
+\end{equation*}
+Συνεπώς, η γενική λύση της εξίσωσης είναι:
+\begin{equation*}
+    y_0(x) = c_1 e^x + c_2 e^{-x/2} \cos\left(\frac{\sqrt{3}}{2}x\right) + c_3 e^{-x/2} \sin\left(\frac{\sqrt{3}}{2}x\right)
+\end{equation*}
+Βρίσκουμε την 1η, 2η και 3η παράγωγο
+\\1η Παράγωγος:
+$$
+y_0'(x) = c_1 e^x -\frac{1}{2} c_2 e^{-x/2}\cos{}\left( \frac{\sqrt{3}}{2}x \right)- \frac{\sqrt{3}}{2}c_2e^{-x/2}\sin{}\left( \frac{\sqrt{3}}{2}x \right)$$ $$-\frac{1}{2}c_3e^{-x/2}\sin{\left( \frac{\sqrt{3}}{2}x \right)}+ \frac{\sqrt{3}}{2}c_3e^{-x/2}\cos{\left( \frac{\sqrt{3}}{2}x \right)}  
+$$
+\\2η Παράγωγος:
+$$y_0''(x)= c_1e^x-\frac{{1}}{4}c_2e^{-x/2}\cos{\left( \frac{\sqrt{3}}{2}x \right)}+\frac{\sqrt{3}}{4}c_2e^{-x/2}\sin{\left( \frac{\sqrt{3}}{2}x \right)}$$ $$ +\frac{\sqrt{3}}{4}c_2e^{-x/2}\sin{\left( \frac{\sqrt{3}}{2}x \right)}-\frac{{3}}{4}c_2e^{-x/2}\cos{\left( \frac{\sqrt{3}}{2}x \right)}$$ $$ +\frac{{1}}{4}c_3e^{-x/2}\sin{\left( \frac{\sqrt{3}}{2}x \right)}-\frac{\sqrt{3}}{4}c_3e^{-x/2}\cos{\left( \frac{\sqrt{3}}{2}x \right)}$$ $$-\frac{\sqrt{3}}{4}c_3e^{-x/2}\cos{\left( \frac{\sqrt{3}}{2}x \right)}-\frac{{3}}{4}c_3e^{-x/2}\sin{\left( \frac{\sqrt{3}}{2}x \right)}$$
+\\ Και τώρα χρισημοποιούμε τις αρχικές μας συνθήκες για να βρούμε τα $c_1, \ c_2, \ c_3$.\\
+$$\textbf{!!!Υπενθύμηση: $e^0=1, \ \sin{0}=0, \cos{0}=1$ }$$\\
+$$y_0(0) = 1$$
+$$c_1 e^0 + c_2 e^{-0/2} \cos\left(\frac{\sqrt{3}}{2}\cdot0\right) + c_3 e^{-0/2} \sin\left(\frac{\sqrt{3}}{2}\cdot0\right)=1$$
+$$c_1 + c_2 \cdot 1 + c_3 \cdot0=1$$
+$$c_1 =1-c_2$$
+\\
+\\
+$$y_0'(0) = 0$$
+$$c_1 e^0 + c_2 e^{-0/2} \left( -\frac{1}{2} \cos\left(\frac{\sqrt{3}}{2}\cdot0\right) - \frac{\sqrt{3}}{2} \sin\left(\frac{\sqrt{3}}{2}\cdot 0\right)  \right)$$
+$$+ c_3 e^{-0/2} \left( -\frac{1}{2} \sin\left( \frac{\sqrt{3}}{2}\cdot0 \right) + \frac{\sqrt{3}}{2} \cos\left( \frac{\sqrt{3}}{2}\cdot0 \right) \right)=0
+$$
+$$c_1  + c_2  \left( \frac{1}{2} - 0  \right) + c_3 \left( 0+ \frac{\sqrt{3}}{2}\right)=0$$
+$$c_1  -\frac{1}{2} c_2 + \frac{\sqrt{3}}{2}c_3=0$$
+$$1-c_2  -\frac{1}{2} c_2 + \frac{\sqrt{3}}{2}c_3=0$$
+$$ -\frac{3}{2} c_2 + \frac{\sqrt{3}}{2}c_3=-1$$
+$$-3c_2+\sqrt{3}c_3=-2\quad (1)$$
+
+
+
+\\
+\\
+$$y_0''(0) = 0$$
+$$ c_1 e^0 + c_2 e^{-0/2} \left( \frac{1}{4} \cos\left(\frac{\sqrt{3}}{2}\cdot0\right) + \frac{\sqrt{3}}{4} \sin\left(\frac{\sqrt{3}}{2}\cdot0\right)+\frac{\sqrt{3}}{4} \sin\left(\frac{\sqrt{3}}{2}\cdot0\right)-\frac{{3}}{4} \cos\left(\frac{\sqrt{3}}{2}\cdot0\right) \right)$$
+$$+ c_3 e^{-0/2} \left( \frac{1}{4} \sin\left(\frac{\sqrt{3}}{2}\cdot0\right) - \frac{\sqrt{3}}{4} \cos\left(\frac{\sqrt{3}}{2}\cdot0\right) - \frac{\sqrt{3}}{4} \cos\left(\frac{\sqrt{3}}{2}\cdot0\right) - \frac{3}{4} \sin\left(\frac{\sqrt{3}}{2}\cdot0\right) \right)=0$$
+$$c_1+c_2 \left(\frac{1}{4}+0+0-\frac{3}{4}\right) +c_3\left( 0-\frac{\sqrt{3}}{4}- \frac{\sqrt{3}}{4}-0 \right)=0$$
+$$c_1  -\frac{1}{2} c_2 - \frac{\sqrt{3}}{2}c_3=0$$
+$$1-c_2  -\frac{1}{2} c_2 - \frac{\sqrt{3}}{2}c_3=0$$
+$$ 2-2c_2-c_2 - \sqrt{3}c_3=0$$
+$$-3c_2-\sqrt{3}c_3=-2 \quad (2)$$
+\\
+$$(1) + (2)\Rightarrow -6c_2=-4 \Rightarrow c_2=\frac{2}{3} \quad (3)$$
+$$(1)\overset{(3)}{\Rightarrow}c_1=1-\frac{2}{3}\Rightarrow c_1=\frac{1}{3}$$
+$$(2)\overset{(3)}{\Rightarrow}-2+\sqrt{3}c_3=-2\Rightarrow c_3=0$$
+Τελικά:
+\begin{equation*}
+    c_1 = \frac{1}{3}, \quad c_2 = \frac{2}{3}, \quad c_3 = 0.
+\end{equation*}
+
+Οπότε η τελική λύση είναι:
+\begin{equation*}
+    y(x) = \frac{1}{3} e^x + \frac{2}{3} e^{-x/2} \cos\left(\frac{\sqrt{3}}{2}x\right).
+\end{equation*}
+
+\subsection*{Άσκηση 2}
+$(a)$ (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να λυθεί το ακόλουθο πρόβλημα Αρχικών Τιμών\\
+\begin{center}
+    
+\begin{cases}
+    x^2y''= − 3xy′ + 4y = 0,\\
+    y(1) = 1,\  y′(1) = 0
+\end{cases}\\
+\end{center}
+στο διάστημα $(0,+\infty).$
+\subsubsection*{Λύση}
+Εφόσον η Διαφορική Εξίσωση που καλούμαστε να λύσουμε είναι εξίσωση Euler, θέτουμε $y=x^r$ και έτσι η εξίσωση που προκείπτει είναι η εξής:
+$$x^r(r-1)x^{r-2}-3xrx^{r-1}+4x^r=0$$
+$$r(r-1)-3r+4=0$$
+$$r^2-4r+4$$
+$$(r-2)^2=0$$
+$$r_1=r_2=2$$
+Επομένως, $y_1(x)=x^2$ και $y_2(x)=x^2 \ln{x}$ οι δύο γραμμικά ανεξάρτητες λύσεις, οπότε η γενική λύση που προκείπτει είναι η $y(x)=c_1x^2+c_2x^2 \ln{x}$, \ $x>0$ και $c_1,c_2$ σταθερές.\\
+Βρίσκουμε την παράγωγο.\\
+$$y'(x)=2c_1x+2c_2x\ln{x}+c_2x$$
+Και χρησιμοποιούμε τις αρχικές συνθήκες για να υπολογίσουμε τις σταθερές.
+$$y(1)=1$$
+$$c_1+c_2\cdot1\cdot0=1$$
+$$c_1=1$$
+\\
+$$y'(1)=0$$
+$$2c_1+c_2=0$$
+$$c_2=-2$$
+Άρα $y(x)=x^2-2x^2 \ln{x}$\\\\
+$(b)$ (Μονάδες 20)
+\subsubsection*{Εκφώνηση}
+Να επιλυθεί το μη ομογενές συστημα συνήθων διαφορικών εξισώσεων
+\begin{center}
+\begin{cases}
+y'_1 = −y_1 + 3y_2 + x\\
+y'_2 = y_1 + y_2
+\end{cases}\\
+\end{center}
+α. Με τη μέθοδο της απαλοιφής. Η ΣΔΕ δευτέρου βαθμού που θα προκύψει να λυθεί με τη
+μέθοδο των απροσδιόριστων συντελεστών\\
+β. Με τη μέθοδο της εκθετικής αντικατάστασης\\
+\subsubsection*{Λύση}
+α.\\
+
+\[
+\begin{aligned}
+&\begin{cases}
+y'_1 = -y_1 + 3y_2 + x\\
+y'_2 = y_1 + y_2
+\end{cases}
+\Rightarrow
+\begin{cases}
+y_2= \frac{y_1'+y-x}{3}\quad (*)\\
+\left(\frac{y_1'+y-x}{3}\right)' = y_1 + \frac{y_1'+y-x}{3}
+\end{cases}
+\Rightarrow
+\end{aligned}
+\]
+$$y_1''+y_1-1=3y_1+y_1-x$$
+$$y_1''-4y_1=-x+1\quad (1)$$
+Τώρα θα λύσουμε την ομογενή $y_1''-4y_1=0$ με την κλασική μέθοδο που γνωρίζουμε, δηλαδή θέτοντας $y=e^{rt}$. Έτσι έχουμε:
+$$r^2e^{rt}-4e^{rt}=0$$
+$$r^2-4=0$$
+$$(r-2)(r+2)=0$$
+$$r_1=2, \ r_2= -2$$
+Οπότε η γενική λύση είναι:
+$${y_1}_0(x)=c_1e^{2x}+c_2e^{-2x}$$
+Παίρνουμε μία ειδική λύση της μορφής:
+$${y_1}_p(x)=ax+b$$
+Οπότε:
+${y_1}_p'(x)=a$ και ${y_1}_p''(x)=0$
+Τώρα κάνουμε αντικατάσταση στην σχέση $(1)$
+$$0-4ax-4b=-x+1$$
+$$\begin{aligned}
+&\begin{cases}
+-4a=-1\\
+-4b=1
+\end{cases}
+\Rightarrow
+\begin{cases}
+a=\frac{1}{4}\\
+b=-\frac{1}{4}
+\end{cases}
+\end{aligned}$$
+Άρα $y_1(x)=c_1e^{2x}+c_2e^{-2x}+\frac{1}{4}x-\frac{1}{4}$
+Και τελειώνοντας, κάνουμε αντικατάσταση στην $(*)$ και έχουμε:
+$$y_2=\frac{2c_1e^{2x}-2c_2e^{-2x}+\frac{1}{4}+c_1e^{2x}+c_2e^{-2x}+\frac{1}{4}x-\frac{1}{4}-x}{3}$$
+$$y_2=\frac{3c_1e^{2x}-c_2e^{-2x}+-\frac{3}{4}x}{3}$$
+$$y_2=c_1e^{2x}-\frac{1}{3}c_2e^{-2x}+-\frac{1}{4}x$$
+β.\\\\
+Ξεκινάμε λύνοντας το ομογενές σύστημα
+$$\begin{cases}
+y'_1 = -y_1 + 3y_2 \\
+y'_2 = y_1 + y_2
+\end{cases}$$
+Οπότε για να το λύσουμε λέμε ότι $\det(AI-λ)=0$. Άρα
+$$
+\left|
+\begin{array}{cc}
+-1-λ & 3 \\
+1 & 1-λ
+\end{array}
+\right|
+= 0
+$$
+$$(-1-λ)(1-λ)-3=0$$
+$$-1+λ-λ+λ^2-3=0$$
+$$λ^2-4=0$$
+$$λ=\pm2$$
+Έτσι προκύπτει ότι:\\
+${y_1}_0(x)=c_1e^{2x}+c_2e^{-2x}$ \\και στη συνέχεια υπολογίζουμε το ${y_1}_0'(x)=2c_1e^{2x}-2c_2e^{-2x}$.\\ 
+Τώρα αντικαθιστούμε στην αρχική σχέση για να βρούμε το ${y_2}_0$.\\
+$$2c_1e^{2x}-2c_2e^{-2x}=-c_1e^{2x}-c_2e^{-2x}+3y_2$$
+$${y_2}_0=c_1e^{2x}-\frac{1}{3}c_2e^{-2x}$$
+Στη συνέχεια παίρνουμε παραδοχές λύσεων ${y_1}_p(x),\ {y_2}_p(x)$, που  εξαρτώνται και από τις δύο συναρτήσεις των εξισώσεων (που στην προκειμένη περίπτωση είναι μόνο μία)
+$$\begin{cases}
+{y_1}_p(x) = Ax+B \\
+{y_2}_p(x) = ax+b
+\end{cases}$$
+Παραγωγίζουμε και ύστερα αντικαθιστούμε στο αρχικό μας σύστημα που θέλουμε να λύσουμε.
+$$\begin{cases}
+{y_1}_p'(x) = A \\
+{y_2}_p'(x) = a
+\end{cases}$$
+$$\begin{cases}
+Α = -Ax-B+3ax+3b+x \\
+a = Ax+B+ax+b
+\end{cases}$$
+$$\begin{cases}
+Α = (-A+3a+1)x+(-B+3b) \\
+a = (A+a)x+(B+b)
+\end{cases}$$
+$$\begin{cases}
+-A+3a+1=0 \\
+-B+3b=A\\
+A+a=0\\
+B+b=a
+\end{cases}
+\Rightarrow
+\begin{cases}
+a+3a+1=0 \\
+-B+3b=-a\\
+A=-a\\
+B+b=a
+\end{cases}
+\Rightarrow
+\begin{cases}
+a=-\frac{1}{4} \\
+-B+3b=\frac{1}{4}\\
+A=\frac{1}{4}\\
+B+b=-\frac{1}{4}
+\end{cases}$$
+$$\begin{cases}
+a=-\frac{1}{4} \\
+b=0\\
+A=\frac{1}{4}\\
+B=-\frac{1}{4}
+\end{cases}$$
+Οπότε:
+$$\begin{cases}
+{y_1}_p(x) = \frac{1}{4}x-\frac{1}{4} \\
+{y_2}_p(x) = -\frac{1}{4}x
+\end{cases}$$
+Έτσι, η τελική γενική λύση που προκύπτει είναι:
+$$\begin{cases}
+{y_1}(x)={y_1}_0(x)+{y_1}_p(x) = c_1e^{2x}+c_2e^{-2x} + \frac{1}{4}x-\frac{1}{4} \\
+{y_2}(x)={y_2}_0(x)+{y_2}_p(x) =c_1e^{2x}-\frac{1}{3}c_2e^{-2x} -\frac{1}{4}x
+\end{cases}$$
+$(c)$ (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να λυθεί το ακόλουθο πρόβλημα αρχικών τιμών
+$$\begin{cases}
+y''' - 7y' + 6y = 1\\
+y(0) = 0,\ y'(0) = 1,\ y''(0) = 0
+\end{cases}$$
+με τη μέθοδο μεταβολής παραμέτρων.
+\subsubsection*{Λύση}
+Αρχικά, θέτουμε $y=e^{rx}$ με $y'=re^{rx}$, $y''=r^2e^{rx}$ και  $y'''=r^3e^{rx}$ οπότε, προκείπτει ότι:
+$$r^3e^{rx}-7re^{rx}+6e^{rx}=0$$
+$$e^{rx}(r^3-7r+6)=0$$
+$$\overset{e^{rx} \neq 0}{\Rightarrow}r^3-7r+6=0$$
+Μέσψ σχήματος Horner, βρίσκουμε ότι η παραγοντοποιημένη μορφή της χαρακτηριστικής εξίσωσης είναι:
+$$(r-1)(r^2+r-6)$$
+$$(r-1)(r-2)(r+3)=0$$
+$$r_1=1,\ r_2=2, \ r_3=-3$$
+Έτσι:
+$${y_0}(x)=c_1e^x+c_2e^{2x}+c_3e^{-3x}$$
+Χρησιμοποιούμε την μέθοδο μεταβολής παραμέτρων, άρα έχουμε να λύσουμε το σύστημα:
+$$\begin{cases}
+c_1'e^x+c_2'e^{2x}+c_3'e^{-3x}=0\\
+c_1'e^x+2c_2'e^{2x}-3c_3'e^{-3x}=0\\
+c_1'e^x+4c_2'e^{2x}+9c_3'e^{-3x}=1    
+\end{cases}$$
+Βρίσκουμε την ορίζουσα Wronski ως εξής:
+$$W(φ_1,φ_2,φ_3)(x)=e^{-a_1(x-0)}W(φ_1,φ_2,φ_3)(0)$$
+\\
+$$
+W(φ_1,φ_2,φ_3)(x)=
+\left|
+\begin{array}{ccc}
+e^{x} & e^{2x} & e^{-3x} \\
+e^{x} & 2e^{2x} & -3e^{-3x}\\
+e^{x} & 4e^{2x} & 9e^{-3x}
+\end{array}
+\right|
+
+$$
+
+$$W(φ_1,φ_2,φ_3)(0)=
+\left|
+\begin{array}{ccc}
+1 & 1 & 1 \\
+1 & 2 & -3 \\
+1 & 4 & 9
+\end{array}
+\right|
+=
+\left|
+\begin{array}{cc}
+
+ 2 & -3\\
+ 4 & 9
+\end{array}
+\right|
+-
+\left|
+\begin{array}{cc}
+
+ 1 & 1\\
+ 4 & 9
+\end{array}
+\right|
++
+\left|
+\begin{array}{cc}
+
+ 1 & 1\\
+ 2 & -3
+\end{array}
+\right|
+=
+$$
+$$=18+12-9+4-3-2=20$$
+Οπότε:
+$$W(φ_1,φ_2,φ_3)(x)=e^{-0\cdot x} \cdot 20 \overset{e^0=1}{=} 20$$
+Με αυτόν τον τρόπο θα υπολογίσουμε τα $c_1, \ c_2, \ c_3$ από τον τύπο:
+$$c_n'=\frac{W_R(φ_1,φ_2,φ_3)(x)R(x)}{W(φ_1,φ_2,φ_3)(x)}$$
+Έστι:
+$$c_1'=\frac{1}{20}
+\left|
+\begin{array}{ccc}
+0 & e^{2x} & e^{-3x} \\
+0 & 2e^{2x} & -3e^{-3x}\\
+1 & 4e^{2x} & 9e^{-3x}
+\end{array}
+\right|=
+\frac{1}{20}
+\left|
+\begin{array}{cc}
+ e^{2x} & e^{-3x} \\
+2e^{2x} & -3e^{-3x}\\
+\end{array}
+\right|=
+$$
+$$
+=\frac{1}{20} (-3e^{-3x}\cdot e^{2x}-2e^{2x}\cdot e^{-3x})
+=\frac{1}{20} (-3e^{-x}-2e^{-x})= -\frac{5}{20}e^{-x}
+$$
+$$c_2'=\frac{1}{20}
+\left|
+\begin{array}{ccc}
+e^{x} & 0 & e^{-3x} \\
+e^{x} & 0 & -3e^{-3x}\\
+e^{x} & 1 & 9e^{-3x}
+\end{array}
+\right|=
+-\frac{1}{20}
+\left|
+\begin{array}{cc}
+ e^{x} & e^{-3x} \\
+e^{x} & -3e^{-3x}\\
+\end{array}
+\right|=
+$$
+$$
+=-\frac{1}{20} (-3e^{-3x}\cdot e^{x}-e^{x}\cdot e^{-3x})
+=-\frac{1}{20} (-3e^{-2x}-e^{-2x})= \frac{4}{20}e^{-2x}
+$$
+$$c_3'=\frac{1}{20}
+\left|
+\begin{array}{ccc}
+e^{x} & e^{2x} & 0 \\
+e^{x} & 2e^{2x} & 0\\
+e^{x} & 4e^{2x} & 1
+\end{array}
+\right|=
+\frac{1}{20}
+\left|
+\begin{array}{cc}
+ e^{x} & e^{2x} \\
+e^{x} & 2e^{2x}\\
+\end{array}
+\right|=
+$$
+$$
+=\frac{1}{20} (2e^{2x}\cdot e^{x}-e^{x}\cdot e^{2x})
+=\frac{1}{20} (2e^{3x}-e^{3x})= \frac{1}{20}e^{3x}
+$$
+Ολοκληρώνοντας, προκύπτουν τα ακόλουθα:
+$$
+c_1=\int_0^x -\frac{5}{20} e^{-x} \, dx = \int_0^x -\frac{1}{4} e^{-x} \, dx
+= -\frac{1}{4} \int_0^x e^{-x} \, dx$$
+$$
+-\frac{1}{4} \left[ -e^{-x} \right]_0^x
+= -\frac{1}{4} \left( -e^{-x} + e^{0} \right) = -\frac{1}{4} \left( -e^{-x} + 1 \right)
+= \frac{1}{4}(e^{-x}-1)
+$$\\
+$$c_2=
+\int_0^x \frac{4}{20} e^{-2x} \, dx = \int_0^x \frac{1}{5} e^{-2x} \, dx
+= \frac{1}{5} \int_0^x e^{-2x} \, dx$$
+$$
+\frac{1}{5} \left[ -\frac{1}{2} e^{-2x} \right]_0^x = -\frac{1}{10} \left[ e^{-2x} \right]_0^x
+= -\frac{1}{10} \left( e^{-2x} - e^0 \right) = -\frac{1}{10} (e^{-2x} - 1)
+= \frac{1}{10}(1 - e^{-2x})$$\\
+
+$$c_3=
+\int_0^x \frac{1}{20} e^{3x} \, dx
+= \frac{1}{20} \int_0^x e^{3x} \, dx$$
+$$
+\frac{1}{20} \left[ \frac{1}{3} e^{3x} \right]_0^x = \frac{1}{60} \left( e^{3x} - e^0 \right)
+= \frac{1}{60} (e^{3x} - 1)
+$$\\
+Τελικά:
+$$c_1(x)=\frac{1}{4}e^{-x}-\frac{1}{4}$$
+$$c_2(x)=-\frac{1}{10}e^{-2x}+\frac{1}{10}$$
+$$c_3(x)=\frac{1}{60}e^{3x}-\frac{1}{60}$$
+Και η ειδική λύση που προκύπτει είναι:
+$$y_p(x)=\left( \frac{1}{4}e^{-x}-\frac{1}{4} \right) \cdot e^{x} +\left(-\frac{1}{10}e^{-2x}+\frac{1}{10} \right)  \cdot e^{2x}+
+\left( \frac{1}{60}e^{3x}-\frac{1}{60} \right) \cdot e^{-3x}$$
+$$y_p(x)= \frac{1}{4}e^{-x}\cdot e^{x}-\frac{1}{4}  \cdot e^{x} -\frac{1}{10}e^{-2x}\cdot e^{2x}+\frac{1}{10}   \cdot e^{2x}+
+ \frac{1}{60}e^{3x}\cdot e^{-3x}-\frac{1}{60} \cdot e^{-3x}$$
+$$y_p(x)= \frac{1}{4}-\frac{1}{4}  \cdot e^{x} -\frac{1}{10}+\frac{1}{10}   \cdot e^{2x}+
+ \frac{1}{60}-\frac{1}{60} \cdot e^{-3x}$$
+ $$y_p(x)=-\frac{1}{4}e^{x}+\frac{1}{10}e^{2x}-\frac{1}{60}e^{-3x} + \frac{15}{60}-\frac{6}{60}+\frac{1}{60}$$
+  $$y_p(x)=-\frac{1}{4}e^{x}+\frac{1}{10}e^{2x}-\frac{1}{60}e^{-3x} + \frac{10}{60}}$$
+   $$y_p(x)=-\frac{1}{4}e^{x}+\frac{1}{10}e^{2x}-\frac{1}{60}e^{-3x} + \frac{1}{6}}$$\\
+Λαμβάνοντας υπόψη ότι η συνάρτηση $-\frac{1}{4}e^{x}+\frac{1}{10}e^{2x}-\frac{1}{60}e^{-3x}$ είναι λύση της αντίστοιχης ομογενούς μπορούμε να θεωρήσουμε την απλούστερη ειδική λύση $y_p(x)=\frac{1}{6}$ της μη ομογενούς. Τελικά, η γενική λύση της είναι:
+$$y(x)=y_0(x)+y_p(x)=c_1e^x+c_2e^{2x}+c_3e^{-3x} +\frac{1}{6}$$
+Παραγωγίζουμε για να βρούμε την 1η και τη 2η παράγωγο.
+$$y'(x)=c_1e^x+2c_2e^{2x}-3c_3e^{-3x}$$
+$$y''(x)=c_1e^x+4c_2e^{2x}+9c_3e^{-3x}$$
+
+Τώρα, χρησιμοποιούμε τις αρχικές συνθήκες.
+$$y(0)=0$$
+$$c_1+c_2+c_3 +\frac{1}{6} =0\Rightarrow c_1=-c_2-c_3 -\frac{1}{6} \quad (1)$$
+\\
+$$y'(0)=0$$
+$$c_1+2c_2-3c_3=1 \overset{(1)}{\Rightarrow} c_2-4c_3= \frac{7}{6}\Rightarrow 2c_2-8c_3= \frac{7}{3}\quad (2)$$
+\\
+$$y''(0)=0$$
+$$c_1+4c_2+9c_3=0 \overset{(1)}{\Rightarrow} 3c_2+8c_3=\frac{1}{6}\quad (3)$$
+$$(2)+(3) \Rightarrow 5c_2=\frac{15}{6} \Rightarrow c_2=\frac{1}{2}\quad (4)$$
+$$(2)\overset{(4)}{\Rightarrow}1-8c_3=\frac{7}{3} \Rightarrow c_3= -\frac{1}{6} \quad (5)$$
+$$(1)\overset{(4),(5)}{\Rightarrow} c_1= -\frac{1}{2}+\frac{1}{6}-\frac{1}{6}\Rightarrow c_1 = -\frac{1}{2}$$
+Εν τέλη, η γενική λύση της ΔΕ είναι:
+$$y(x)=-\frac{1}{2}e^x+\frac{1}{2}e^{2x}-\frac{1}{6}e^{-3x} +\frac{1}{6}$$
+\subsection*{Άσκηση 3}
+
+$(a)$ (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να λυθεί η διαφορική εξίσωση Euler
+$$x^3y''' + 3x^2y'' − 2xy' + 2y = 0, (x > 0)$$
+\subsubsection*{Λύση}
+Άφου έχουμε να λύσουμε μία εξίσωση Euler, θα την διαχειριστούμε με τoν εξής τρόπο θέτοντας $y=x^r$, οπότε $y'=rx^{r-1}$, $y''=r(r-1)x^{r-2}$ και $y'''=r(r-1)(r-2)x^{r-3}$. Στη συνέχεια αντικαθιστούμε στην αρχική σχέση.
+$$x^3r(r-1)(r-2)x^{r-3}+3x^2r(r-1)x^{r-2}-2xrx^{r-1}+2x^r=0$$
+$$x^r[(r^2-r)(r-2)+3r^2-3r-2r+2]=0$$
+$$\overset{x>0 \ \Rightarrow \ x^r >o}{\Rightarrow}r^3-2r^2-r^2+2r+3r^2-3r-2r+2 \Rightarrow r^3-3r+2=0$$
+Με τη βοήθεια του σχήματος Horner έχουμε:
+$$(r-1)^2(r+2)=0$$
+$r_{1,2}=1$ διπλή ρίζα και $r_3=-2$
+Έτσι έχουμε $y_1(x)=x$ , $y_2(x)= x\ln{x}$ και $y_3(x)= x^{-2}$
+Τελικά, η γενική λύση της ΔΕ είναι:
+$$y(x)= c_1x+c_2x\ln{x}+c_3x^{-2}$$
+$(b)$ (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να λυθεί το ακόλουθο πρόβλημα αρχικών τιμών $y' = Ay, y(0) = y_0$, όπου
+$$
+A =
+\left[
+\begin{array}{cc}
+1 & 1  \\
+ 5 & -3 \\
+\end{array}
+\right], \
+y_0=
+\left[
+\begin{array}{c}
+1\\
+2
+\end{array}
+\right]
+$$
+με τη μέθοδο της απαλοιφής.
+\subsubsection*{Λύση}
+Με άλλα λόγια έχουμε να λύσουμε το σύστημα:
+$$\begin{cases}
+    y_1'=y_1+y_2\\
+    y_2'=5y_1-3y_2
+\end{cases}$$
+και επιπλέον, έχουμε και τις αρχικές συνθήκες:
+$$\begin{cases}
+    y_{0_1}=1\\
+    y_{0_2}=2
+\end{cases}$$
+Τώρα, μπορούμε να λύσουμε κανονικά το σύστημα με τη μέθοδο της απαλοιφής.
+$$\begin{cases}
+    y_2=y_1'-y_1\\
+    (y_1'-y_1)'=5y_1-3y_2
+\end{cases}
+\Rightarrow$$
+$$y_1''-y_1'=5y_1-3y_1'+3y_1 \Rightarrow y_1''+2y_1'-8y_1=0$$
+Σε αυτό το στάδιο, θέτουμε $y=e^{rx}$ με $y'=re^{rx}$, $y''=r^2e^{rx}$ και κάνουμε αντικατάσταση στην παραπάνω σχέση.\\
+Έτσι καταλήγουμε στην εξής χαρακτιρηστική εξίσωση:
+$$r^2+2r-8=0$$
+$$(r-2)(r+4)=0$$
+$$r_1=2,\ r_2=-4$$
+Οπότε η γενική λύση που προκύπτει είναι:
+$$y_1(x)= c_1e^{2x}+c_2e^{-4x}$$
+Παραγωγίζουμε:
+$$y_1'(x)= 2c_1e^{2x}-4c_2e^{-4x}$$
+Και αντικαθιστούμε στην $y_2$ που έχουμε βρει μία σχετική σχέση στο πιο πάνω σύστημα.
+$$y_2=2c_1e^{2x}-4c_2e^{-4x}-c_1e^{2x}-c_2e^{-4x}$$
+Και τώρα για να βρούμε τις σταθερές, θα χρησιμοποιήσουμε τις αρχικές μας συνθήκες.
+$$y_1(0)=1 \Rightarrow c_1+c_2=1 \Rightarrow c_1=1-c_2 \Rightarrow c_1 = \frac{7}{6}$$
+$$y_2(0)= 2 \Rightarrow 2c_1-4c_2-c_1-c_2=2 \Rightarrow 2- 2c_2-4c_2-1+c_2-c_2=2 \Rightarrow -6c_2=1 \Rightarrow c_2= -\frac{1}{6}$$
+Εν τέλη βρήσκουμε την παρακάτω λύση του συστήματος:
+$$\begin{cases}
+    y_1(x)=\frac{7}{6}e^{2x}-\frac{1}{6}e^{-4x}\\
+    y_2(x)=\frac{7}{6}e^{2x}-\frac{5}{6}e^{-4x}
+\end{cases}$$
+\\
+$(c)$ (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Να λυθεί το ακόλουθο σύστημα Συνήθων Διαφορικών Εξισώσεων
+\begin{equation*}
+    \begin{cases}
+        y_1' = 3y_1 + y_2 - 1 \\
+        y_2' = y_1 + 3y_2 + 5
+    \end{cases}
+\end{equation*}
+με τη μέθοδο της εκθετικής αντικατάστασης.\\
+\subsubsection*{Λύση}
+Πρώτα από όλα, θα λύσουμε την αντίστοιχη ομογενή
+\begin{equation*}
+    \begin{cases}
+        y_1' = 3y_1 + y_2  \\
+        y_2' = y_1 + 3y_2
+    \end{cases}
+\end{equation*}
+λέγοντας ότι $\det(AI-λ)=0$. Επομένως:
+$$
+\left|
+\begin{array}{cc}
+3-λ & 1 \\
+1 & 3-λ
+\end{array}
+\right|
+= 0
+\Rightarrow (3-λ)(3-λ)-1=0 \Rightarrow 9-3λ-3λ+λ^2-1=0
+$$
+$$\Rightarrowλ^2-6λ+8=0 \Rightarrow (λ-4)(λ-2)=0\Rightarrow λ_1=4,\ λ_2=2$$
+Έτσι:
+$$y_{1_{(0)}}=c_1e^{4x}+c_2e^{2x}$$
+με\\
+$$y_{1_{(0)}}'=4c_1e^{4x}+2c_2e^{2x}$$
+Κι αντικαθιστούμε έτσι ώστε να βρούμε το $y_{2_{(0)}}$
+$$y_{1_{(0)}}'=3y_{1_{(0)}}+y_{2_{(0)}}$$
+$$4c_1e^{4x}+2c_2e^{2x}=3c_1e^{4x}+3c_2e^{2x}+y_{2_{(0)}}$$
+$$y_{2_{(0)}}=c_1e^{4x}-c_2e^{2x}$$
+Στη συνέχεια παίρνουμε παραδοχές λύσεων $y_{1_{(p)}},\ y_{2_{(p)}}$, που  εξαρτώνται και από τις δύο συναρτήσεις των εξισώσεων, αλλά στη συγκεκριμένη περίπτωση είναι και οι δύο σταθερές. Άρα:
+$$\begin{cases}
+y_{1_{(p)}} = A\\
+y_{2_{(p)}} = a
+\end{cases}$$
+Παραγωγίζουμε και ύστερα αντικαθιστούμε στο αρχικό μας σύστημα που θέλουμε να λύσουμε.
+$$\begin{cases}
+y_{1_{(p)}}' = 0\\
+y_{2_{(p)}}' = 0
+\end{cases}$$
+$$\begin{cases}
+0 = 3A+a-1\\
+0 = A+3a+5
+\end{cases}$$
+$$\begin{cases}
+a = 1-3A\\
+A+3(1-3A)+5=0
+\end{cases}$$
+$$\begin{cases}
+a = 1-3A\\
+A+3-9A+5=0
+\end{cases}$$
+$$\begin{cases}
+a = 1-3A\\
+-8A+8=0
+\end{cases}$$
+$$\begin{cases}
+a = 1-3A\\
+A=1
+\end{cases}$$
+$$\begin{cases}
+a = -2\\
+A=1
+\end{cases}$$
+Τελικά:
+$$\begin{cases}
+y_{1_{(p)}} = 1\\
+y_{2_{(p)}} = -2
+\end{cases}$$
+Οπότε η τελική λύση που προκύπτει:
+$$\begin{cases}
+y_1 (x)= y_{1_{(0)}}+y_{1_{(p)}} =c_1e^{4x}+c_2e^{2x}+ 1\\
+y_2 (x)= y_{2_{(0)}}+y_{2_{(p)}} =c_1e^{4x}-c_2e^{2x} -2
+\end{cases}$$
+\subsection*{Άσκηση 4}\\
+$(α)$ (Μονάδες 5)\\
+\subsubsection*{Εκφώνηση}
+Να λυθεί (από την αρχή αναλυτικά) το πρόβλημα ροής θερμότητας
+$$\begin{cases}
+\frac{\partial u}{\partial t} = 3 \frac{\partial^2 u}{\partial x^2}, \quad 0 < x < \pi, \quad t > 0\\\\
+u(0,t) = u(\pi,t) = 0, \quad t > 0\\\\
+u(x,0) = \sin 3x + 5 \sin 7x - 2 \sin 13x, \quad 0 < x < \pi
+\end{cases}
+$$
+\subsubsection*{Λύση}
+
+Χρησιμοποιούμε τη μέθοδο χωρισμού μεταβλητών θέτοντας $$u(x,t) = X(x)T(t),\ 0<x<π,\ t>0$$ και βρίσκοντας τις μερικές παραγώγους του $u:$ $$ \frac{\partial u}{\partial t}=X(x)T'(t)$$ και $$\frac{\partial^2 u}{\partial x^2} = X''(x)T(t)$$
+Έπειτα αντικαθιστούμε στην αρχική μας σχέση.
+$$X(x)T'(t)=3X''(x)T(t) \Rightarrow \frac{T'(t)}{3T(t)}=\frac{X''(x)}{X(x)}$$
+Επιπλέον, θεωρούμε ότι:
+$$\frac{X''(x)}{X(x)}=-λ$$
+και
+$$\frac{T'(t)}{3T(t)}=-λ$$
+Οπότε:
+$$X''(x)=-λX(x)$$
+και
+$$T'(t)=-3λT(t)$$
+Από
+$$u(0,t) = X(0)T(t)=0$$
+και
+$$u(\pi,t) = X(π)T(t)=0$$
+Καταλήγουμε ότι:
+$$X(0)=X(π)=0$$
+Τώρα θα λύσουμε την 
+$$X''(x)+λX(x)=0$$
+θέτοντας $X(x)=e^{rx}$, οπότε η χαρακτηριστική εξίσωση που προκύπτει είναι:
+$$r^2+λ=0$$
+Υποθέτουμε ότι $λ > 0$ (διαφορετικά θα έπρεπε να ελέγξουμε και τις τρεις περιπτώσεις $λ < 0$, $λ = 0$ και $λ > 0$), έτσι οι ρίζες που προκύπτουν είναι οι $r_{1,2}=\pm i\sqrt{λ}$, άρα η γενική λύση είναι η $$X(x)=c_1\cos{\sqrt{λ}x}+c_2\sin{\sqrt{λ}x}$$
+Εφαρμόζοντας τις συνθήκες $$X(0)=X(π)=0$$ βρίσκουμε:
+$$X(0)=0 \Rightarrow c_1=0$$
+$$X(π)=0 \Rightarrow c_2\sin{\sqrt{λ}π}=0$$
+
+$$\Rightarrow\begin{cases}
+    c_2=0\\
+    \sin{\sqrt{λ}π}=0 \Rightarrow \sqrt{λ}π=nπ, \ n=1,2,3,... 
+\end{cases}$$
+Τελικά:
+$$λ=n^2$$
+καθώς απορρίπτουμε το $c_2=0$ διότι εάν $c_1=c_2=0$ τότε έχουμε ιδιάζουσα λύση.\\
+Συνεπώς:
+$$X_n(x)=a_n\sin{nx}$$
+Οπότε
+$$T'(t)+3n^2T(t)$$
+Η γενική λύση της παραπάνω ΔΕ είναι:
+$$T_n(t)=b_ne^{-\int3n^2dt}=b_ne^{-3n^2}, \ t>0,  \ n=1,2,3,...$$
+Έτσι:
+$$u_n(x,t)=X_n(x)T_n(t)=a_n\sin{(nx)}b_ne^{-3n^2} \Rightarrow c_ne^{-3n^2}\sin{(nx)}$$
+όπου $c_n$ αυθαίρετη σταθερά.
+Τώρα θα πάρουμε την αρχική μας συνθήκη.
+$$u(x,0) = \sin 3x + 5 \sin 7x - 2 \sin 13x$$
+εφόσον γνωρίζουμε ότι τελική λύση προκύπτει από το άθροισμα:
+$$
+    u(x,t) = \sum_{n=1}^{\infty} c_n e^{-3n^2 t} \sin(n x)
+$$
+Άρα:
+$$u(x,0)=\sum_{n=1}^{\infty} c_n e^{-3n^2 \cdot 0} \sin(n x)=\sin 3x + 5 \sin 7x - 2 \sin 13x$$
+Επομένως αντιλαμβανόμαστε ότι 
+$$c_3 = 1, \quad c_7 = 5, \quad c_{13} = -2, \quad c_n = 0 \text{ για όλα τα άλλα } n.$$
+Και η τελική λύση που καταλήγουμε είναι:
+$$u(x,t)=c_3e^{-27t}\sin{3x}+c_7e^{-147t}\sin{7x}+c_{13}e^{-507t}\sin{13x}$$
+$(β)$ (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Να λυθεί (από την αρχή αναλυτικά) το πρόβλημα ταλαντευόμενης χορδής
+Δίνεται το πρόβλημα:
+$$
+\begin{cases}
+\frac{\partial^2 u}{\partial t^2} = 9 \frac{\partial^2 u}{\partial x^2}, \quad 0 < x < \pi, \quad t > 0\\\\
+u(0,t) = u(\pi,t) = 0, \quad t >  0\\\\
+u(x,0) = 6\sin 2x + 2\sin 6x, \quad 0 \leq x \leq \pi\\\\
+\frac{\partial u}{\partial t}(x,0) = 11\sin 9x - 14\sin 15x, \quad 0 \leq x \leq \pi
+\end{cases}
+$$
+\subsubsection*{Λύση}
+
+Χρησιμοποιούμε τη μέθοδο χωρισμού μεταβλητών θέτοντας $$u(x,t) = X(x)T(t),\ 0<x<π,\ t>0$$ και βρίσκοντας τις μερικές παραγώγους του $u:$ $$ \frac{\partial^2 u}{\partial t^2}=X(x)T''(t)$$ και $$\frac{\partial^2 u}{\partial x^2} = X''(x)T(t)$$
+Έπειτα αντικαθιστούμε στην αρχική μας σχέση.
+$$X(x)T''(t)=9X''(x)T(t) \Rightarrow \frac{T''(t)}{9T(t)}=\frac{X''(x)}{X(x)}$$
+Επιπλέον, θεωρούμε ότι:
+$$\frac{X''(x)}{X(x)}=-λ$$
+και
+$$\frac{T''(t)}{9T(t)}=-λ$$
+Οπότε:
+$$X''(x)=-λX(x)$$
+και
+$$T''(t)=-9λT(t)$$
+Από
+$$u(0,t) = X(0)T(t)=0$$
+και
+$$u(\pi,t) = X(π)T(t)=0$$
+Καταλήγουμε ότι:
+$$X(0)=X(π)=0$$
+Τώρα θα λύσουμε την 
+$$X''(x)+λX(x)=0$$
+θέτοντας $X(x)=e^{rx}$, οπότε η χαρακτηριστική εξίσωση που προκύπτει είναι:
+$$r^2+λ=0$$
+Υποθέτουμε ότι $λ > 0$ (διαφορετικά θα έπρεπε να ελέγξουμε και τις τρεις περιπτώσεις $λ < 0$, $λ = 0$ και $λ > 0$), έτσι οι ρίζες που προκύπτουν είναι οι $r_{1,2}=\pm i\sqrt{λ}$, άρα η γενική λύση είναι η $$X(x)=c_1\cos{\sqrt{λ}x}+c_2\sin{\sqrt{λ}x}$$
+Εφαρμόζοντας τις συνθήκες $$X(0)=X(π)=0$$ βρίσκουμε:
+$$X(0)=0 \Rightarrow c_1=0$$
+$$X(π)=0 \Rightarrow c_2\sin{\sqrt{λ}π}=0$$
+
+$$\Rightarrow\begin{cases}
+    c_2=0\\
+    \sin{\sqrt{λ}π}=0 \Rightarrow \sqrt{λ}π=nπ, \ n=1,2,3,... 
+\end{cases}$$
+Τελικά:
+$$λ=n^2$$
+καθώς απορρίπτουμε το $c_2=0$ διότι εάν $c_1=c_2=0$ τότε έχουμε ιδιάζουσα λύση.\\
+Συνεπώς:
+$$X_n(x)=a_n\sin{nx}$$
+Οπότε
+$$T''(t)+9n^2T(t)$$
+Ακριβώς με την ίδια μέθοδο όπως κάναμε και στην $X_n(x)$ βρίσκουμε και τη γενική λύση της παραπάνω ΔΕ, η οποία είναι:
+$$T_n(t)=c_{n,1}\cos{(3nt)}+c_{n,2}\sin{(3nt)}, \ t>0,  \ n=1,2,3,...$$
+Έτσι:
+$$u_n(x,t)=X_n(x)T_n(t)=a_n\sin{(nx)}[c_{n,1}\cos{(3nt)}+c_{n,2}\sin{(3nt)}] \Rightarrow [a_n\cos{(3nt)}+b_n\sin{(3nt)}]\sin{nx}$$
+Γνωρίζουμε ότι τελική λύση προκύπτει από το άθροισμα:
+$$
+    u(x,t) = \sum_{n=1}^{\infty} [a_n\cos{(3nt)}+b_n\sin{(3nt)}]\sin{nx}
+$$
+Και τώρα θα πάρουμε τις αρχικές μας συνθήκες.
+$$u(x,0)  = 6\sin 2x + 2\sin 6x$$ 
+Άρα:
+$$u(x,0)=\sum_{n=1}^{\infty} α_n  \sin(n x)=6\sin 2x + 2\sin 6x$$
+Επομένως αντιλαμβανόμαστε ότι 
+$$α_2 = 6, \quad α_6 = 2,\quad α_n = 0 \text{ για όλα τα άλλα } n.$$
+Τώρα θα πάρουμε την δεύτερη αρχική συνθήκη. Πρώτα, όμως θα υπολογίσουμε την μερική παράγωγο του $u$ ως προς $t$.
+$$\frac{\partial u}{\partial t}(x,t) = [-3na_n\sin{(3nt)}+3nb_n\cos{(3nt)}]\sin{nx}$$
+Στην παραπάνω σχέση, θέτουμε $t=0$ και προκύπτει η εξής σχέση:
+$$\frac{\partial u}{\partial t}(x,0) = [-3na_n\sin{(3n\cdot0)}+3nb_n\cos{(3n\cdot0)}]\sin{nx}$$
+$$\frac{\partial u}{\partial t}(x,0) = [-3na_n\cdot0+3nb_n\cdot1]\sin{nx}$$
+$$\frac{\partial u}{\partial t}(x,0) = 3nb_n\cdot\sin{nx}$$
+Προσθέτουμε και το άθροισμα και τελικά:
+$$\frac{\partial u}{\partial t}(x,0) = \sum_{n=1}^{\infty}3nb_n\cdot\sin{nx}$$
+Έτσι, από την αρχική συνθήκη, προκύπτει ότι:
+$$\sum_{n=1}^{\infty} 3nb_n\sin{(nx)} = 11\sin 9x - 14\sin 15x$$
+Εξισώνοντας τους συντελεστές των ομοιοβάθμιων όρων καταλήγουμε στα εξής:
+$$\begin{cases}
+    11=(3)(9)b_9 \Rightarrow b_9=\frac{11}{27}\\
+    -14=(3)(15)b_{15} \Rightarrow b_{15}=-\frac{14}{45}\\
+    b_n=0, \ \text{για κάθε άλλο $n$}
+\end{cases}$$
+Και η τελική λύση που καταλήγουμε είναι:
+$$ u(x,t) = a_2\cos(6t) \sin 2x + a_6\cos(18t) \sin 6x + b_9 \sin(27t) \sin 9x + b_{15} \sin(45t) \sin 15x$$
+$$u(x,t) = 6\cos(6t) \sin 2x + 2\cos(18t) \sin 6x + \frac{11}{27} \sin(27t) \sin 9x - \frac{14}{45} \sin(45t) \sin 15x$$
+
+\end{document}

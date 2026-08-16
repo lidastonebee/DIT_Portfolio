@@ -1,0 +1,48 @@
+    # Name and general description of the program
+
+#---------------------- text segment ---------------------#
+
+    .text              # Program code goes in this section
+    .globl __start
+
+__start:               # Execution starts here
+
+
+
+    #------ Linked List ------#
+
+    #Travelling through a list with only one register
+    #and adding a new node with only sw and addi commands.
+
+    # Your program code goes here...
+    la t0, Elements      #First Node, Node #1 = 1
+    
+    lw t1, 4(t0)         #Loading a memory address value in a register
+    addi t1, t1, 8       #Changing the address to the new node we are going to make
+    sw t1, 20(t0)        #Replacing the old address with the new one
+    addi t1, t1, -16     #Changing the address to the old address we just overwrote
+    sw t1, 44(t0)        #Storing the old address to the new node we are going to create
+    addi t1, zero, 12    #Loading the number 12
+    sw t1, 40(t0)        #Stroing the number 12 so we can finish our new node
+
+    lw t0, 4(t0)         #Node #2 = 3
+    lw t0, 4(t0)         #Node #3 = 5
+    lw t0, 4(t0)         #New node, Node #4 = 12
+    lw t0, 4(t0)         #Node #5 = 7
+    lw t0, 4(t0)         #Last node, Node #6 = 9
+    lw s0, 0(t0)
+    
+    li  a7, 10         # Done, terminate program
+    ecall              # au revoir...
+
+   
+
+#---------------------- data segment ---------------------#
+
+    .data   # Data declarations go in this section.
+Elements:   .word 1, 0x10010020, 9, 0
+            .word 5, 0x10010018, 7, 0x10010008
+            .word 3, 0x10010010, 0, 0
+
+
+#----------------------- End of File ---------------------#

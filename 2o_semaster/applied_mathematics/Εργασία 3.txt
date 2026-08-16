@@ -1,0 +1,688 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+%\usepackage[LGR]{fontenc}
+%\usepackage[T1]{fontenc}
+\usepackage[greek,english]{babel}
+\usepackage{alphabeta}
+\usepackage{amsmath}
+\usepackage{cancel}
+\usepackage{amsfonts} 
+\title{Εφαρμοσμένα Μαθηματικά}
+\author{Αμαρυλλίς Παπουτσά}
+\date{Απρίλιος 2025}
+\begin{document}
+\maketitle
+\section*{ΕΡΓΑΣΙΑ 3η}
+\subsection*{Άσκηση 1.}
+(a) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Δίνεται η διανυσματική συνάρτηση:
+$\vec{R} = x^2 y \vec{i} - 2y^2 z^7 \vec{j} + 2xy^2z^2 \vec{k}$
+, να βρεθεί το
+$$ \left|\frac{\partial^2\vec{R}}{\partial x^2} \times \frac{\partial^2\vec{R}}{\partial y^2} \right|$$
+στο σημείο $P_{0} = (2,1,-2)$.
+\subsubsection*{Λύση}
+Πρώτα υπολογίζουμε τις πρώτες μερικές παραγώγους ως προς $x$ και ως προς $y$ αντίστοιχα:
+
+$$\frac{\partial \vec{R}}{\partial x} = 2xy \vec{i} - 0 + 2y^2z^2 \vec{k}$$
+$$\frac{\partial \vec{R}}{\partial y} = x^2 \vec{i} - 4yz^7 \vec{j} + 4xyz^2 \vec{k}$$
+Τώρα θα υπολογίσουμε και τις δεύτερες μερικές παραγώγους ως προς $x$ και ως προς $y$ αντίστοιχα:
+
+$$\frac{\partial}{\partial x}\left(\frac{\partial \vec{R}}{\partial x}\right) =\frac{\partial^2\vec{R}}{\partial x^2} = 2y \vec{i} + 0$$
+$$\frac{\partial}{\partial y}\left(\frac{\partial \vec{R}}{\partial y}\right)=\frac{\partial^2\vec{R}}{\partial y^2} = 0 - 4z^7 \vec{j} + 4xz^2 \vec{k}$$
+Για να υπολογίσουμε το εξωτερικό γινόμενο θα χρησιμοποιήσουμε την μέθοδο της ορίζουσας:
+$$
+\frac{\partial^2\vec{R}}{\partial x^2} \times \frac{\partial^2\vec{R}}{\partial y^2} =
+\begin{vmatrix}
+\vec i & \vec j & \vec k \\
+2y & 0 & 0 \\
+0 & -4z^7 & 4xz^2
+\end{vmatrix}
+= -2y\begin{vmatrix}
+\vec j & \vec k \\
+-4z^7 & 4xz^2
+\end{vmatrix}=$$$$
+=-2y(4xz^2\vec j+4z^7\vec k)=-8xyz^2\vec j-8yz^7\vec k
+$$
+Τέλος υπολογίζουμε το μέτρο του διανύσματος:
+$$ \left|\frac{\partial^2\vec{R}}{\partial x^2} \times \frac{\partial^2\vec{R}}{\partial y^2} \right| =|-8xyz^2 \vec j-8yz^7 \vec k| =$$$$= \sqrt{(0)^2+(-8xyz^2)^{2}+(-8yz^7)^{2}}=\sqrt{64x^2y^2z^4 + 64y^2z^{14}}
+= 8|y||z^2| \sqrt{x^2 + z^{10}}  $$
+Και αντικαθιστούμε στην παραπάνω σχέση τις συντεταγμένες του σημείου \\$P_{0} = (2,1,-2)$:
+$$8|1||(-2)^2| \sqrt{2^2 + (-2)^{10}}=8\cdot 1 \cdot 4 \cdot \sqrt{4+1024}=32\sqrt{1028}= 64\sqrt{257}$$
+(b) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Δίνεται η διανυσματική συνάρτηση:
+\[
+\vec{r}(t) = (t^3 + 5t^2 + 6)\vec{i} - 2e^{2t} \vec{j} + (t^2 - 3t)\vec{k}.
+\]
+Να υπολογιστούν: 
+(i) το ολικό διαφορικό \( dr(t) \) και 
+(ii) το \( \int \vec{r}(t)dt \).
+
+\subsubsection*{Λύση}
+(i)
+Το ολικό διαφορικό είναι η πρώτη παράγωγος του διανύσματος \(\vec{r}(t)\), δηλαδή:
+\[
+\vec{r}'(t) = \frac{d}{dt}\vec{r}(t) = \left( \frac{d}{dt}(t^3 + 5t^2 + 6) \right) \vec{i}
++ \left( \frac{d}{dt}(-2e^{2t}) \right) \vec{j}
++ \left( \frac{d}{dt}(t^2 - 3t) \right) \vec{k}
+\]
+
+\[
+\vec{r}'(t) = (3t^2 + 10t)\vec{i} - 4e^{2t}\vec{j} + (2t - 3)\vec{k}
+\]
+
+Άρα το ολικό διαφορικό είναι:
+
+\[
+dr(t) = (3t^2 + 10t)\vec{i} \, dt - 4e^{2t}\vec{j} \, dt + (2t - 3)\vec{k} \, dt
+\]
+(ii)  To αόριστο ολοκλήρωμα του είναι \( \vec{r}(t) \):
+$$
+\int \vec{r}(t)\, dt = \int\left(
+(t^3 + 5t^2 + 6)\vec{i} \, dt 
+-  2e^{2t}\vec{j} \, dt 
++  (t^2 - 3t)\vec{k} \, dt \right) =$$$$
+\int (t^3 + 5t^2 + 6)\vec{i} \, dt 
+- \int 2e^{2t}\vec{j} \, dt 
++ \int (t^2 - 3t)\vec{k} \, dt=
+$$
+$$
+\left( \frac{t^4}{4} + \frac{5t^3}{3} + 6t \right)\vec{i}
+- e^{2t} \vec{j}
++ \left( \frac{t^3}{3} - \frac{3t^2}{2} \right)\vec{k} + {c}
+$$
+όπου \( {c} = c_1\vec{i}+c_2 \vec{j}+c_3 \vec{k} \) είναι διανυσματική σταθερά ολοκλήρωσης.\\
+\\
+(c) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Δίνεται η διανυσματική συνάρτηση:
+\[
+\vec{r} = u^2 \vec{i} + v^2 \vec{j} - w \vec{k},
+\]
+όπου:
+\[
+u(x,y,z) = x^2 y, \quad
+v(x,y,z) = y^2, \quad
+w(x,y,z) = e^{-xz}.
+\]
+Να υπολογιστεί η παράγωγος \( \frac{\partial \vec{r}}{\partial x} \) απ' ευθείας και με τον κανόνα της αλυσίδας.
+
+\subsubsection*{Λύση}
+Για τον απ' ευθείας υπολογισμό, κάνουμε αντικατάσταση στον αρχικό τύπο και ύστερα υπολογίζουμε την παράγωγο.
+Έτσι:\\
+$$\vec{r} = u^2 \vec{i} + v^2 \vec{j} - w \vec{k} = x^4y^2 \vec{i} + y^4 \vec{j} - e^{-xz} \vec{k}$$
+$$ \frac{\partial \vec{r}}{\partial x} = 4x^3y^2 \vec{i} + 0 \vec{j} + ze^{-xz} \vec{k} $$
+(ii) Χρησιμοποιώντας τον κανόνα της αλυσίδας το $\frac{\partial \vec{r}}{\partial x}$ γράφεται ως εξής:
+$$
+\frac{\partial \vec{r}}{\partial x} =
+\frac{\partial \vec{r}}{\partial u} \cdot \frac{\partial u}{\partial x}
++ \frac{\partial \vec{r}}{\partial v} \cdot \frac{\partial v}{\partial x}
++ \frac{\partial \vec{r}}{\partial w} \cdot \frac{\partial w}{\partial x}
+$$
+Διότι:
+$$\vec{r} = \vec{r}(x, y, z) = \vec{r}(u(x,y,z), v(x,y,z), w(x,y,z)) = (u^2,v^2, -w)$$
+Έτσι:
+$$\frac{\partial \vec{r}}{\partial u} = 2u \vec{i} + 0 \vec{j} - 0 \vec{k} = 2x^2y \vec{i}$$
+$$\frac{\partial \vec{r}}{\partial v} = 0 \vec{i} + 2v \vec{j} - 0 \vec{k} = 2y^2 \vec{j}$$
+$$\frac{\partial \vec{r}}{\partial w} = 0 \vec{i} + 0 \vec{j} -  \vec{k} = - \vec{k}$$
+Επιπλέον:
+$$
+  \frac{\partial u}{\partial x} = 2xy, \quad
+  \frac{\partial v}{\partial x} = 0, \quad
+  \frac{\partial w}{\partial x} = -z e^{-xz}
+$$
+Άρα:
+$$
+\frac{\partial \vec{r}}{\partial x} =
+\frac{\partial \vec{r}}{\partial u} \cdot \frac{\partial u}{\partial x}
++ \frac{\partial \vec{r}}{\partial v} \cdot \frac{\partial v}{\partial x}
++ \frac{\partial \vec{r}}{\partial w} \cdot \frac{\partial w}{\partial x}
+$$
+$$
+\frac{\partial \vec{r}}{\partial x} =
+(2x^2y \cdot 2xy) \vec{i} 
++ (2y^2 \cdot 0) \vec{j}
++ ((-1) \cdot -z e^{-xz}) \vec{k}
+$$
+$$
+\frac{\partial \vec{r}}{\partial x} =
+4x^3 y^2 \vec{i} + z e^{-xz} \vec{k}
+$$
+(d) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Δίνονται οι $ \vec{g}(x, y) = (x^2 + 1, y^2)$ και $\vec{f} (u, v) = (u + v, u, v^2)$. Να υπολογιστούν οι παράγωγοι
+τους καθώς και η παράγωγος της σύνθεσης $f\circ g$ στο σημείο $(x, y) = (1, 1)$ χρησιμοποιώντας τον
+κανόνα της αλυσίδας.
+\subsubsection*{Λύση}
+Πρώτα θα υπολογίσουμε τις παραγώγους των διανυσματικών συναρτήσεων.
+Αρχικά της $g$:
+$$
+\vec{g}(x, y) =
+\begin{pmatrix}
+x^2 + 1 \\
+y^2
+\end{pmatrix}
+\Rightarrow
+D\vec{g}(x, y) =
+\begin{pmatrix}
+\partial_x(x^2 + 1) & \partial_y(x^2 + 1) \\
+\partial_x(y^2) & \partial_y(y^2)
+\end{pmatrix}
+=
+\begin{pmatrix}
+2x & 0 \\
+0 & 2y
+\end{pmatrix}
+$$
+Η παράγωγος της $g$ στο σημείο $(x,y)=(1,1)$ είναι:
+$$
+D\vec{g}(1, 1) =
+\begin{pmatrix}
+2 & 0 \\
+0 & 2
+\end{pmatrix}
+$$
+Στη συνέχεια της $f$:
+$$
+\vec{f}(u, v) =
+\begin{pmatrix}
+u + v \\
+u \\
+v^2
+\end{pmatrix}
+\Rightarrow
+D\vec{f}(u, v) =
+\begin{pmatrix}
+\partial_u(u + v) & \partial_v (u + v) \\
+\partial_u(u) & \partial_v (u) \\
+\partial_u(v^2) & \partial_v (v^2)
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 & 1 \\
+1 & 0 \\
+0 & 2v
+\end{pmatrix}
+$$
+Σύμφωνα με τον κανόνα της αλυσίδας, η παράγωγος της σύνθεσης $f\circ g$ δίνεται από τον τύπο:
+$$
+D(\vec{f} \circ \vec{g})(x, y) = D\vec{f}(\vec{g}(x, y)) \cdot D\vec{g}(x, y)
+$$
+Έχουμε βρει ότι στο σημείο \( (x, y) = (1, 1) \), ισχύει:
+$$
+\vec{g}(1,1) = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$$
+Έτσι:
+$$
+D\vec{f}(\vec{g}(1,1)) = D\vec{f}(2,1) =
+\begin{pmatrix}
+1 & 1 \\
+1 & 0 \\
+0 & 2
+\end{pmatrix}
+$$
+Συνεπώς:
+$$
+D(\vec{f} \circ \vec{g})(1,1) =
+\begin{pmatrix}
+1 & 1 \\
+1 & 0 \\
+0 & 2
+\end{pmatrix}
+\cdot
+\begin{pmatrix}
+2 & 0 \\
+0 & 2
+\end{pmatrix}
+=
+\begin{pmatrix}
+2 & 2 \\
+2 & 0 \\
+0 & 4
+\end{pmatrix}
+$$
+\subsection*{Άσκηση 2.}
+(a) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Έστω $ z = 1 + 2i $ και 
+$
+f(z) = \frac{(z - i)^{10}(2 + i)^{21}}{z^{15}(3i - z)^8}
+$. Να δείξετε ότι
+$|f(z)| = 2z^3 \bar{z}^{3}$.
+
+\subsubsection*{Λύση}
+Παίρνουμε την συνάρτηση $f$ και αντικαθιστούμε το $z$ με $ 1 + 2i$ ώστε να απλοποιήσουμε την παράσταση. \\
+Έτσι:
+$$f(z) = \frac{((1 + 2i) - i)^{10}(2 + i)^{21}}{(1 + 2i)^{15}(3i - (1 + 2i))^8}$$
+$$f(z) = \frac{(1 + i) ^{10}(2 + i)^{21}}{(1 + 2i)^{15}(- 1 + i)^8}$$
+Έπειτα υπολογίζουμε το μέτρο της $f$.
+$$|f(z)| = \left| \frac{(1 + i)^{10} \cdot (2 + i)^{21}}{(1 + 2i)^{15} \cdot (-1 + i)^8} \right|
+= \frac{|1 + i|^{10} \cdot |2 + i|^{21}}{|1 + 2i|^{15} \cdot |-1 + i|^8}
+$$
+Επίσης:
+\[
+|1 + i| = \sqrt{1^2 + 1^2} = \sqrt{2}, \quad
+|2 + i| = \sqrt{2^2 + 1^2} = \sqrt{5}
+\]
+\[
+|1 + 2i| = \sqrt{1^2 + 2^2} = \sqrt{5}, \quad
+|-1 + i| = \sqrt{(-1)^2 + 1^2} = \sqrt{2}
+\]
+Οπότε:
+\[
+|f(z)| = \frac{(\sqrt{2})^{10} \cdot (\sqrt{5})^{21}}{(\sqrt{5})^{15} \cdot (\sqrt{2})^8}
+= (\sqrt{2})^{2} \cdot (\sqrt{5})^{6}
+= 2 \cdot 5^3 = 2 \cdot 125 = 250
+\]
+Επιπλέον, γνωρίζουμε ότι:
+$$
+z\bar{z}=|z|^2,
+$$ και
+$$
+|z|=|1 + 2i| = \sqrt{1^2 + 2^2} = \sqrt{5}
+$$
+Άρα:
+$$
+2z^3 \bar{z}^{3} = 2 \cdot (z\bar{z})^3= 2 \cdot \left( |z|^2 \right)^3=2 \cdot |z|^6=2 \cdot \left(\sqrt{5}\right)^6 = 2 \cdot5^3= 2\cdot125=250
+$$
+Τελικά αποδείξαμε το ζητούμενο:
+$$
+|f(z)| =2z^3 \bar{z}^{3}
+$$
+(b) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Έστω \( z \in \mathbb{C} \), \( \lambda \in \mathbb{R} \), \( z \neq -\lambda \), να δείξετε ότι
+
+\[
+\operatorname{Re} \left( \frac{z - \lambda}{z + \lambda} \right) = \frac{|z|^2 - \lambda^2}{|z + \lambda|^2}
+\]
+\subsubsection*{Λύση}
+Από τις ιδιότητες των μιγαδικών αριθμών
+γνωρίζουμε ότι για κάθε \( w \in \mathbb{C} \), ισχύει:
+\[
+\operatorname{Re}(w) = \frac{w + \bar{w}}{2}
+\]
+Εάν θέσουμε ως $w = \frac{z - \lambda}{z + \lambda}$ προκύπτει το εξής:
+\[
+w = \frac{z - \lambda}{z + \lambda}
+\Rightarrow 
+\operatorname{Re}\left( \frac{z - \lambda}{z + \lambda} \right)
+= \frac{1}{2} \left( \frac{z - \lambda}{z + \lambda} + \frac{\overline{z - \lambda}}{\overline{z + \lambda}} \right)
+\]
+Επιπλέον, $\lambda \in \mathbb{R}$, άρα $\bar{\lambda}=\lambda $, οπότε:
+$$
+\overline{z - \lambda} = \bar{z} - \lambda, \quad \overline{z + \lambda} = \bar{z} + \lambda
+$$
+Συνεπώς:
+\[
+\operatorname{Re} \left( \frac{z - \lambda}{z + \lambda} \right)
+= \frac{1}{2} \left( \frac{z - \lambda}{z + \lambda} + \frac{\bar{z} - \lambda}{\bar{z} + \lambda} \right)
+\]
+Τώρα, θα κάνουμε τα κλάσματα ομόνιμα και θα προκύψει:
+\[
+\frac{1}{2}\left(\frac{z - \lambda}{z + \lambda} + \frac{\bar{z} - \lambda}{\bar{z} + \lambda} \right)
+= \frac{1}{2}\left(\frac{(z - \lambda)(\bar{z} + \lambda) + (\bar{z} - \lambda)(z + \lambda)}{(z + \lambda)(\bar{z} + \lambda)}\right)
+\]
+Κάνουμε τις πράξεις στον αριθμητή, οπότε:
+$$
+\frac{1}{2}\left(\frac{z\bar{z} + z\lambda - \lambda\bar{z} - \lambda^2 + \bar{z}z + \bar{z}\lambda - \lambda z - \lambda^2}{(z + \lambda)(\bar{z} + \lambda)}\right) = \frac{1}{2}\left(\frac{2z\bar{z} - 2\lambda^2}{(z + \lambda)(\bar{z} + \lambda)}\right)
+$$
+Ακόμη, γνωρίζουμε ότι $z\bar{z}=|z|^2$, άρα και $$(z + \lambda)(\overline{z+\lambda})\overset{\lambda \in \mathbb{R}}{=} (z + \lambda)(\bar{z} + \lambda)=|z + \lambda|^2$$\\
+Συμπερασματικά:
+$$
+\operatorname{Re} \left( \frac{z - \lambda}{z + \lambda} \right)
+= \frac{1}{2} \cdot \frac{2|z|^2 - 2\lambda^2}{|z + \lambda|^2}
+= \frac{|z|^2 - \lambda^2}{|z + \lambda|^2}
+$$
+(c) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Να λυθεί στο $\mathbb{C}$ η εξίσωση:
+$$
+|\bar{z}|- z = 1 + 2i
+$$
+\subsubsection*{Λύση}
+Γνωρίζουμε ότι: $|\bar{z}|=|z|$, άρα η εξίσωση γράφεται:
+$$
+|z|- z = 1 + 2i
+$$
+Στην συνέχεια, θεωρούμε ότι:
+$$
+z = x + iy,\quad \text{οπότε} \quad |z| = \sqrt{x^2 + y^2} \quad 
+$$
+Άρα, η εξίσωση γίνεται:
+$$
+\sqrt{x^2 + y^2} - (x + iy) = 1 + 2i
+$$
+Όταν δύο μιγαδικοί αριθμοί είναι ίσοι, τότε τα αντίστοιχα πραγματικά και φανταστικά τους μέρη είναι ίσα. Οπότε:
+
+\begin{align*}
+ \quad & \sqrt{x^2 + y^2} - x = 1 \quad \text{(1)} \\
+ \quad & -y = 2 \Rightarrow y = -2 \quad \text{(2)}
+\end{align*}
+$$(1)\overset{(2)}{\Rightarrow}
+\sqrt{x^2 + 4} - x = 1
+\Rightarrow \sqrt{x^2 + 4} = x + 1
+$$
+Υψώνουμε και τα δύο μέλη στο τετράγωνο και προκύπτει:
+$$
+x^2 + 4 = (x + 1)^2 \Rightarrow x^2 + 4 =x^2 + 2x + 1
+\Rightarrow 4 = 2x + 1 \Rightarrow 2x = 3 \Rightarrow x = \frac{3}{2}
+$$
+Συνεπώς, η τελική λύση της εξίσωσης είναι:
+$$
+z = \frac{3}{2} - 2i
+$$
+(d) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Να βρεθεί ο αριθμός
+\[
+z = (1 + i)^4 \cdot \left( \frac{\sqrt{2} + i\sqrt{6}}{2} \right)^{-12} \cdot (\sqrt{3} - i)^{18}.
+\]
+\subsubsection*{Λύση}
+Θα υπολογίσουμε ένα ένα τα μέρη του αριθμού, χρησιμοποιώντας τον τύπο De Moivre $$z = r(\cos θ + i \sin θ)$$ και συνεπώς θα ισχύει επίσης $$z^n = r^n(\cos nθ + i \sin nθ)$$
+Αρχικά θα υπολογίσουμε το $(1+i)^4$, γράφοντας το σε τριγωνομετρική μορφή.\\
+\\
+Για να το επιτύχουμε αυτό, θα βρούμε το μέτρο και το όρισμα $θ=\arg(z)$:
+$$
+|1+i| = \sqrt{1^2 + 1^2} = \sqrt{2}$$
+$$
+θ=\arg(z)=\arg(1+i)=\arctan \left(\frac{y}{x}\right) =\arctan \left(\frac{1}{1}\right)= \arctan \left(1\right)= \frac{\pi}{4}
+$$
+Άρα:
+$$ (1+i)^4 = (\sqrt{2})^4 \left( \cos\left(4\cdot\frac{\pi}{4}\right) + i\sin\left(4\cdot\frac{\pi}{4}\right) \right) = 2^2 \left( \cos\pi + i\sin\pi\right)= 4(-1 + 0i) = -4
+$$
+Την ίδια διαδικασία θα κάνουμε και με το \(\left( \frac{\sqrt{2} + i\sqrt{6}}{2} \right)^{-12}\).\\
+Οπότε:\\
+$$
+\left| \frac{\sqrt{2} + i\sqrt{6}}{2} \right| = \sqrt{\left(\frac{\sqrt{2}}{2}\right)^2 + \left(\frac{\sqrt{6}}{2}\right)^2} = \sqrt{\frac{2+6}{4}} = \sqrt{2}
+$$
+$$
+θ =\arg(z)=\arg\left( \frac{\sqrt{2} + i\sqrt{6}}{2} \right) = \arctan \left( \frac{\frac{\sqrt{6}}{2}}{\frac{\sqrt{2}}{2}} \right)= \arctan(\sqrt{3}) = \frac{\pi}{3}
+$$
+Άρα:
+$$
+\left( \frac{\sqrt{2} + i\sqrt{6}}{2} \right)^{-12} = (\sqrt{2})^{-12} \left( \cos\left(-12\cdot\frac{\pi}{3}\right) + i\sin\left(-12\cdot\frac{\pi}{3}\right) \right) = $$ $$2^{-6} \left( \cos\left(-4\pi\right) + i\sin\left(-4\pi\right) \right) = \frac{1}{64}(1 + 0i)=\frac{1}{64}
+$$
+Και πάλι το ίδιο για το $(\sqrt{3} - i)^{18}$.
+
+$$
+|\sqrt{3} - i| = \sqrt{\left(\sqrt{3}\right)^2 + 1^2} =\sqrt{3+1}= 2$$ 
+$$ θ =\arg(z)=\arg(\sqrt{3} - i) = \arctan \left( \frac{-1}{\sqrt{3}} \right) = \arctan \left( -\frac{\sqrt{3}}{3} \right)=-\frac{\pi}{6}
+$$
+Οπότε:
+$$
+(\sqrt{3} - i)^{18} = 2^{18} \left( \cos\left(18\cdot-\frac{\pi}{6}\right) + i\sin\left(18\cdot-\frac{\pi}{6}\right) \right) = $$ $$2^{18} \left( \cos\left(-3\pi\right) + i\sin\left(-3\pi\right) \right)=2^{18}(-1 + 0i) = -2^{18}
+$$
+Επομένως το τελικό αποτέλεσμα που προκύπτει είναι: 
+$$
+z = (-4) \cdot \frac{1}{64} \cdot (-2^{18}) = -\frac{1}{16} \cdot (-2^{18}) = \frac{2^{18}}{2^{4}} = 2^{14} = 16384
+$$
+(e) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+\begin{itemize}
+\item[(i)] Να λυθεί η εξίσωση $z^3 = 1\quad (1)$\\
+\item[(ii)] Αν $j_1$, $j_2$ οι μιγαδικές ρίζες της $(1)$, να δείξετε ότι:\\
+\begin{itemize}
+\item[(Α.)] $1 + j_1 + j_1^2 = 1 + j_2 + j_2^2 = 0$ και \item[(Β.)] $j_1^3 = j_2^3 = 1$\\
+\end{itemize}
+(iii) Να δείξετε ότι το πολυώνυμο $Q(z) = z^2 + z + 1$ είναι παράγοντας του πολυωνύμου
+$P (z) = z^{3k} + z^{3λ+1} + z^{3μ+2}$, όπου $k$, $λ$, $μ$ $\in \mathbb{N}$.
+\end{itemize}
+\subsubsection*{Λύση}
+\begin{itemize}
+\item[(i)]
+Η γενική λύση της εξίσωσης $w^n=x$ είναι:
+$$
+w_k=\sqrt[n]{r}\cdot\left[\cos \frac{θ + 2kπ}{n} + i \sin\frac{θ + 2kπ}{n} \right], \quad k = 0, 1, 2, . . . , n - 1$$ 
+Αντίστοιχα έχουμε την 
+$$
+z^3 = 1 \Rightarrow z^3 = 1 + 0i
+$$
+με  $$|r| = \sqrt{1^2 +0^2}= 1$$ και  $$θ = 0$$ 
+Έτσι:
+$$
+z_0=\sqrt[3]{1}\cdot\left[\cos \frac{0 + 2\cdot 0 \cdotπ}{3} + i \sin\frac{0 + 2\cdot 0 \cdotπ}{3} \right]=1\cdot[1+0]=1
+$$
+$$
+z_1=\sqrt[3]{1}\cdot\left[\cos \frac{0 + 2\cdot 1 \cdotπ}{3} + i \sin\frac{0 + 2\cdot 1 \cdotπ}{3} \right]=1\cdot\left[\cos \frac{2π}{3}+i \sin\frac{2π}{3}\right]= e^{i\frac{2π}{3}}
+$$
+$$
+z_2=\sqrt[3]{1}\cdot\left[\cos \frac{0 + 2\cdot 2 \cdotπ}{3} + i \sin\frac{0 + 2\cdot 2 \cdotπ}{3} \right]=1\cdot\left[\cos \frac{4π}{3}+i \sin\frac{4π}{3}\right]= e^{i\frac{4π}{3}}
+$$
+\item[(ii)]
+Έστω $j_1 =z_1=e^{i\frac{2π}{3}}$ και  $j_2 = z_2=e^{i\frac{4π}{3}}$ οι μιγαδικές ρίζες της $(1)$.\\ 
+\begin{itemize}
+\item[(Α.)]
+Οπότε:
+$$
+j_1^2 =\left(e^{i\frac{2π}{3}}\right)^2=  e^{i\frac{4π}{3}}
+$$
+και
+$$
+j_2^2 =\left(e^{i\frac{4π}{3}}\right)^2=  e^{i\frac{8π}{3}} = e^{i\frac{2π}{3}}
+$$
+διότι:
+$$
+\frac{8π}{3}=\frac{6π}{3}+\frac{2π}{3}=2π+\frac{2π}{3}
+$$
+και μπορούμε να αγνοήσουμε το $2π$ καθώς είναι ένας πλήρης κύκλος, και έτσι θα καταλήξουμε στο $\frac{2π}{3}$.
+Σενεπώς:
+$$1 + j_1 + j_1^2 = 1+e^{i\frac{2π}{3}}+e^{i\frac{4π}{3}}=1+\cos \frac{2π}{3}+i \sin\frac{2π}{3}+\cos \frac{4π}{3}+i \sin\frac{4π}{3}=$$ $$1-\cos \frac{π}{3}+i \sin\frac{π}{3}-\cos \frac{π}{3}-i \sin\frac{π}{3} =1-\frac{1}{2}-\frac{1}{2}=0$$ 
+$$1 + j_2 + j_2^2 =1+e^{i\frac{4π}{3}}+ e^{i\frac{2π}{3}}=1+\cos \frac{4π}{3}+i \sin\frac{4π}{3}+\cos \frac{2π}{3}+i \sin\frac{2π}{3}=$$ $$1-\cos \frac{π}{3}-i \sin\frac{π}{3}-\cos \frac{π}{3}+i \sin\frac{π}{3} =1-\frac{1}{2}-\frac{1}{2}=0$$
+και έτσι αποδείξαμε αυτό που θέλαμε.\\
+\item[(B.)]
+Θα υπολογίσουμε ξεχωριστά τα $j_1^3$ και $j_2^3$ 
+$$
+j_1^3= \left(e^{i\frac{2π}{3}}\right)^3=  e^{i\frac{6π}{3}}=e^{i2π}=\cos 2π+i \sin2π=1+i\cdot0=1
+$$
+$$j_2^3= \left(e^{i\frac{4π}{3}}\right)^3=  e^{i\frac{12π}{3}}=e^{i4π}=\cos 4π+i \sin4π=1+i\cdot0=1$$
+Έτσι:
+$$
+j_1^3=j_2^3=1
+$$
+\end{itemize}
+\item[(iii)]
+Για να δείξουμε ότι το πολυώνυμο $Q(z)$ είναι παράγοντας του πολυωνύμου $P(z)$, αρκεί να δείξουμε ότι οι ρίζες του $Q(z)$ μηδενίζουν το $P(z)$.\\
+Από το προηγούμενο ερώτημα (ii), που δείξαμε ότι $1 + j_1 + j_1^2 = 1 + j_2 + j_2^2 = 0$, γνωρίζουμε ότι οι ρίζες του $Q(z)$ είναι:
+$$
+j_1 = e^{i\frac{2π}{3}}, \quad j_2 = e^{i\frac{4π}{3}}
+$$
+Θα υπολογίσουμε το $P(j_1)$:
+$$
+P(j_1) = j_1^{3k} + j_1^{3λ+1} + j_1^{3μ+2}
+$$
+Όμως, λαμβάνοντας υπόψην το υποερώτημα (ii), στο οποίο δείξαμε ότι $
+j_1^3=j_2^3=1
+$ συμπεραίνουμε πως:
+\begin{align*}
+j_1^{3k} &= (j_1^3)^k = 1^k = 1 \\
+j_1^{3λ+1} &= j_1^{3λ} \cdot j_1 = (j_1^3)^λ \cdot j_1= 1^λ \cdot j_1=1 \cdot j_1 = j_1 \\
+j_1^{3μ+2} &= j_1^{3μ} \cdot j_1^2 =(j_1^3)^μ \cdot j_1^2= 1^μ \cdot j_1^2=1 \cdot j_1^2 = j_1^2
+\end{align*}
+Άρα:
+$$
+P(j_1) = 1 + j_1 + j_1^2 = 0
+$$
+Ομοίως υπολογίζουμε και το $P(j_2)$:
+$$
+P(j_2) = j_2^{3k} + j_2^{3λ+1} + j_2^{3μ+2}
+$$
+με:
+\begin{align*}
+j_2^{3k} &= (j_2^3)^k = 1^k = 1 \\
+j_2^{3λ+1} &= j_2^{3λ} \cdot j_2 = (j_2^3)^λ \cdot j_2= 1^λ \cdot j_2=1 \cdot j_2 = j_2 \\
+j_2^{3μ+2} &= j_2^{3μ} \cdot j_2^2 =(j_2^3)^μ \cdot j_2^2= 1^μ \cdot j_2^2=1 \cdot j_2^2 = j_2^2
+\end{align*}
+Έτσι:
+$$
+P(j_2) = 1 + j_2 + j_2^2 = 0
+$$
+Επομένως, οι δύο ρίζες του $Q(z)$ μηδενίζουν το $P(z)$ και άρα το $Q(z)$ διαιρεί το $P(z)$.
+\end{itemize}
+\subsection*{Άσκηση 3.}
+(a) (Μονάδες 5)
+\subsubsection*{Εκφώνηση}
+Δίνεται η συνάρτηση $f(z)=\frac{x}{x+y}+i\frac{y^2+y}{x+y}$. Να δείξετε ότι το $\lim_{z \to 0} f (z)$ δεν υπάρχει.
+\subsubsection*{Λύση}
+Θεωρούμε ότι $$z=x+iy$$
+Για να δείξουμε ότι το όριο της συνάρτησης $f$ στο $z_0=0$ δεν υπάρχει, αρκεί να
+βρούμε δύο καμπύλες $c_1,\quad c_2$ που διέρχονται από το $z_0=0$, ώστε
+$$
+\lim_{z \to z_0} f|_{c_1}(z) \neq \lim_{z \to z_0} f|_{c_2}(z)
+$$
+Για την καμπύλη $c_1 : z = x + 0i$, $x > 0$, το όριο είναι
+$$\lim_{z \to 0} f|_{c_1}(z)= \lim_{z \to 0} \left(\frac{x}{x + 0} + i \cdot \frac{0^2 + 0}{x + 0}\right) =\lim_{z \to 0} \left( \frac{x}{x} + 0\right) = 1$$
+Για την καμπύλη $c_2 : z = 0 + iy$, $y > 0$, το όριο είναι
+$$\lim_{z \to 0} f|_{c_2}(z)= \lim_{z \to 0} \left(\frac{0}{0 + y} + i \cdot \frac{y^2 + y}{0 + y}\right) = \lim_{z \to 0} \left(0 + i(y + 1)\right)$$
+Καθώς \( y \to 0 \), έχουμε:
+$$\lim_{z \to 0} f|_{c_2}(z) \to i(0 + 1) = i$$
+Συνεπώς, εφόσον $\lim_{z \to z_0} f|_{c_1}(z) \neq \lim_{z \to z_0} f|_{c_2}(z)$ το όριο $
+\lim_{z \to 0} f(z) \text{ δεν υπάρχει.}$
+\\
+\\
+(b) (Μονάδες 30)
+\subsubsection*{Εκφώνηση}
+Να υπολογιστούν, αν υπάρχουν, τα όρια:
+
+\begin{itemize}
+    \item[(i)] \( \displaystyle \lim_{z \to -i} \frac{iz^3 + 1}{z^2 + 1} \)
+    \item[(ii)] \( \displaystyle \lim_{z \to \infty} \frac{4 + z^2}{(z - 1)^2} \)
+    \item[(iii)] \( \displaystyle \lim_{z \to \infty} \frac{4z^5}{z^2 + 42z} \)
+    \item[(iv)] \( \displaystyle \lim_{z \to \infty} \frac{(az+b)^3}{(cz+d)^3} \)
+    \item[(v)] \( \displaystyle \lim_{z \to 0} \frac{(Rez)^2}{z^2} \)
+    
+    \item[(vi)] \( \displaystyle \lim_{z \to \infty} \frac{z^4}{z^3+z} \)
+    \end{itemize}
+Υπόδειξη: Να μην γίνει χρήση του ορισμού.
+\subsubsection*{Λύση}
+\begin{itemize}
+\item[(i)] Παρατηρούμε ότι:
+$$
+    iz^3 + 1 = i(-i)^3 + 1 = i(-i \cdot i^2) + 1 = i(-i \cdot -1) + 1 = i(i) + 1 = -1 + 1 = 0
+    $$
+$$
+    z^2 + 1 = (-i)^2 + 1 = -1 + 1 = 0
+    $$
+Όμως για τον παρανομαστή $g(i) =(-i)^2 + 1$ ισχύει ότι:
+$$g'(i)= -2i \neq 0 $$
+και το όριο:
+$$
+\displaystyle \lim_{z \to -i} \frac{(iz^3 + 1)'}{(z^2 + 1)'} =\displaystyle \lim_{z \to -i} \frac{3iz^2}{2z} = \displaystyle \frac{3}{2}\lim_{z \to -i} iz= \displaystyle \frac{3}{2}i(-i)=\frac{3}{2}
+$$
+υπάρχει, άρα και το αρχικό όριο υπάρχει και είναι $\frac{3}{2}$. 
+\item[(ii)] Παρατηρούμε ότι το $z$ τείνει στο $\infty$, οπότε θα βγάλουμε κοινό παράγοντα από αριθμητή και παρανομαστή τον μεγιστοβάθμιο όρο. Τόσο στον αριθμητή όσο και στον παρονομαστή ο μεγιστοβάθμιος όρος είναι το $z^2$. Πρωτού το κάνουμε όμως αυτό, θα ανοίξουμε την ταυτότητα στον παρανομαστή.
+$$\displaystyle \lim_{z \to \infty} \frac{4 + z^2}{(z - 1)^2}=\displaystyle \lim_{z \to \infty} \frac{4 + z^2}{z^2 - 2z + 1}=\displaystyle \lim_{z \to \infty} \frac{z^2(4\frac{1}{z^2}+ 1)}{z^2(1 - 2\frac{1}{z} + \frac{1}{z^2})}$$
+$$=\displaystyle \lim_{z \to \infty} \frac{4\frac{1}{z^2}+ 1}{1 - 2\frac{1}{z} + \frac{1}{z^2}}$$
+Γνωρίζουμε ότι $\displaystyle \lim_{z \to \infty}\frac{1}{z}=0$, άρα:
+$$
+\displaystyle \lim_{z \to \infty} \frac{4\frac{1}{z^2}+ 1}{1 - 2\frac{1}{z} + \frac{1}{z^2}}= \frac{4\cdot0+ 1}{1 - 2\cdot0 + 0}=1
+$$
+\item[(iii)] Δουλεύουμε όπως ακριβώς και στο υποερώτημα (ii). Αυτή τη φορά ο μεγιστοβάθμιος στον αριθμητή είναι το $z^5$ ενώ στον παρανομαστή το $z^2$  Έτσι:
+$$ \displaystyle \lim_{z \to \infty} \frac{4z^5}{z^2 + 42z} = \displaystyle \lim_{z \to \infty} \frac{z^5(4)}{z^2(1 + 42\frac{1}{z})}$$
+$$
+= \displaystyle \lim_{z \to \infty} \frac{z^3(4)}{1 + 42\frac{1}{z}}
+=\frac{\infty}{1 + 42\cdot0}= \infty$$
+διότι $\displaystyle \lim_{z \to \infty}z=\infty$.\\
+\item[(iv)] Δουλεύουμε όπως ακριβώς και στο υποερώτημα (ii). Αυτή τη φορά ο μεγιστοβάθμιος στον αριθμητή και τον παρανομαστή είναι το $z^3$. Επομένως:
+$$
+\displaystyle \lim_{z \to \infty} \frac{(az + b)^3}{(cz + d)^3} =\displaystyle \lim_{z \to \infty} \frac{a^3z^3 +3a^2bz^2+3ab^2z+ b^3}{c^3 z^3 + 3c^2 d z^2 + 3c d^2 z + d^3}= $$$$\displaystyle \lim_{z \to \infty}\frac{a^3z^3}{c^3 z^3}= \displaystyle \lim_{z \to \infty}\frac{a^3}{c^3}= \left( \frac{a}{c} \right)^3 \text{με \quad} c \neq 0 $$
+\item[(v)] Θεωρούμε $ z = x + iy$, άρα:
+$\operatorname{Re}z = x$\\
+Έτσι:
+
+\[
+\lim_{z \to 0} \frac{(\operatorname{Re}z)^2}{z^2} = \lim_{z \to 0} \frac{x^2}{(x + iy)^2}
+\]
+Θα χρειαστεί να θεωρήσουμε δύο καμπύλες $c_1,\quad c_2$ που διέρχονται από το $z_0=0$, και να βρούμε αντίστοιχα τα όρια $
+\lim_{z \to z_0} f|_{c_1}(z) $ και $ \lim_{z \to z_0} f|_{c_2}(z)
+$.\\
+\\
+Για την καμπύλη $c_1 : z = x + 0i$, $x > 0$, το όριο είναι
+$$\lim_{z \to 0} f|_{c_1}(z)= \lim_{z \to 0} \frac{x^2}{(x + i\cdot0)^2}=\lim_{z \to 0} \frac{x^2}{x^2}=1$$
+Για την καμπύλη $c_2 : z = 0 + iy$, $y > 0$, το όριο είναι
+$$\lim_{z \to 0} f|_{c_2}(z)= \lim_{z \to 0} \frac{0^2}{(0 + iy)^2} = 0 $$
+Καθώς $
+\lim_{z \to z_0} f|_{c_1}(z) \neq \lim_{z \to z_0} f|_{c_2}(z)$
+το όριο δεν υπάρχει.\\
+\item[(vi)] Δουλεύουμε όπως ακριβώς και στο υποερώτημα (ii). Αυτή τη φορά ο μεγιστοβάθμιος στον αριθμητή είναι το $z^4$ και στον παρανομαστή είναι το $z^3$. Άρα:
+$$
+\displaystyle \lim_{z \to \infty} \frac{z^4}{z^3+z}= \displaystyle \lim_{z \to \infty} \frac{z^4}{z^3(1+\frac{1}{z^2})}= \displaystyle \lim_{z \to \infty} \frac{z}{(1+\frac{1}{z^2})} = \frac{\infty}{1+0}= \infty
+$$
+\end{itemize}
+(c) (Μονάδες 10)
+\subsubsection*{Εκφώνηση}
+Έστω
+\[
+f(z) = 
+\begin{cases}
+\displaystyle \frac{\overline{z}^3}{z^2}, & \text{αν } z \neq 0 \\
+0, & \text{αν } z = 0
+\end{cases}
+\]
+Να δείξετε ότι:
+\begin{itemize}
+    \item[(Α.)] Η \( f(z) \) είναι συνεχής στο \( \mathbb{C} \).
+    \item[(Β.)] Η μιγαδική παράγωγος \( f'(0) \) δεν υπάρχει.
+\end{itemize}
+
+\subsubsection*{Λύση}
+\begin{itemize}
+    \item[(Α.)] 
+    Για να είναι η \( f(z) \)  συνεχής στο \( \mathbb{C} \), πρέπει να είναι συνεχής σε όλο το πεδίο ορισμού της, δηλαδή τόσο στο \( \mathbb{C} \setminus \{0\} \), όσο και στο $0$.\\
+     Η \( f(z) \) είναι συνεχής στο \( \mathbb{C} \setminus \{0\} \) ως πηλίκο συνεχών συναρτήσεων.\\
+    Τώρα, για να ελέγξουμε τη συνέχεια της \( f \) στο \( 0 \), θα υπολογίσουμε το όριο:
+    \[
+    \lim_{z \to 0} f(z)
+    \]
+    γράφοντας το με τη βοήθεια του τύπου De Moivre ως εξής:
+    $$
+    \lim_{r \to 0^+}f\left(z_0 + re^{iθ}\right) \quad \text{με} \quad z_0=0
+    $$
+    και έπειτα θα το συγκρίνουμε με το \( f(0) = 0 \).\\
+    \\
+    Οπότε θα γράψουμε το \( z \) σε πολικές συντεταγμένες: \( z = r e^{i\theta} \), άρα το $\overline{z}$ θα ισούται με:
+    \[
+    \overline{z} = r e^{-i\theta}.
+    \]
+    Συνεπώς:
+    \[
+    \overline{z}^3 = r^3 e^{-i3\theta}, \quad z^2 = r^2 e^{i2\theta},
+    \]
+    και τελικά:
+    \[
+    \lim_{r \to 0^+}f\left(z_0 + re^{iθ}\right) =\lim_{r \to 0^+}\left( \frac{r^3 e^{-i3\theta}}{r^2 e^{i2\theta}}\right) =\lim_{r \to 0^+}\left(r e^{-i5\theta}\right)=0
+    \]
+    το οποίο δεν εξαρτάται από τη γωνία $θ$. Οπότε το όριο υπάρχει και ισούται με $0$.\\
+    
+    Επομένως:
+    \[
+    \lim_{z \to 0} f(z) = 0 = f(0),
+    \]
+    και άρα η \( f \) είναι συνεχής στο \( z=0 \).\\
+    Συμπερασματικά, καταλήγουμε ότι η \( f \) είναι συνεχής στο \( \mathbb{C} \).
+
+    \item[(Β.)] 
+    Για να εξετάσουμε αν υπάρχει η μιγαδική παράγωγος \( f'(0) \), θα πρέπει να υπολογίσουμε το όριο:
+    \[
+    f'(0) = \lim_{z \to 0} \frac{f(z) - f(0)}{z - 0} = \lim_{z \to 0} \frac{f(z)}{z}
+    \]
+    ή διαφορετικά αυτό το όριο:
+    \[
+    f'(0) =\lim_{z \to 0}\frac{\frac{\overline{z}^3}{z^2}}{z}= \lim_{z \to 0} \frac{\overline{z}^3}{z^3}.
+    \]
+    Με πολικές συντεταγμένες έχουμε ότι:
+    \[
+    \overline{z}^3 = r^3 e^{-i3\theta}, \quad z^3 = r^3 e^{i3\theta},
+    \]
+    άρα:
+    \[
+    \lim_{r \to 0^+} \frac{\overline{z}^3}{z^3} =\lim_{r \to 0^+}  e^{-i6\theta}.
+    \]
+    Παρατηρούμε ότι το αποτέλεσμα εξαρτάται από τη γωνία \( \theta \) και όχι από το \( r \), δηλαδή από τη διαδρομή πάνω στην οποία κινείται το $z$, καθώς αυτό τείνει στο $0$. ΄Αρα, το όριο δεν υπάρχει.
+    Καταλήγουμε, λοιπόν στο συμπέρασμα, ότι η μιγαδική παράγωγος \( f'(0) \) δεν υπάρχει.
+\end{itemize}
+
+\end{document}
+
+
+
